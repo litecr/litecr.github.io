@@ -4,7 +4,7 @@ title: Home
 hero:
   name: LiteCR
   text: Free-Tier, Zero-SaaS AI PR Reviewer
-  tagline: Own your GitHub App with BYOA (Bring Your Own AI), running serverless on Cloudflare Workers, GitHub Actions Warm Pools, or Always Free VMs.
+  tagline: Deploy your own GitHub App on Cloudflare Workers with Bring Your Own AI — zero servers, zero third-party code access.
   image:
     src: /logo.svg
     alt: LiteCR
