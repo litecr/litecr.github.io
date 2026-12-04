@@ -104,6 +104,8 @@ const copy = computed(() =>
 
 <template>
   <div class="litecr-home-sections">
+    <PRShowcase :lang="props.lang" />
+
     <!-- Why LiteCR comparison -->
     <section class="lcr-section">
       <h2>{{ copy.whyTitle }}</h2>
