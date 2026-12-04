@@ -17,6 +17,7 @@
 - **受 PRLens 启发的可视化 PR 架构图 — 私有仓原生安全**：为非平凡 PR 自动生成明/暗双主题 SVG 架构/数据流图，但**不传任何第三方图床**，而是由 Worker 把校验后的 SVG 原子写入孤立分支，直接通过 GitHub 原生 `raw` 链接渲染。
 - **BYOA（自带任意 AI / API）+ 跨家族对抗式 Verifier**：不再依赖 Claude Code / Codex / Copilot CLI。一套 `<provider>:<model>` 语法通吃 Anthropic、OpenAI、Google Gemini 与任意 OpenAI 兼容网关，并支持用第二个独立模型专门证伪初审 finding、压低误报率。
 - **纵深只读安全边界**：App 私钥永不离开 Worker；runner 只拿到单仓 1 小时 `contents: read` token 与 4 个纯 Node 只读工具（无 Shell、禁写、防 symlink 逃逸、ReDoS 独立线程强杀）；`.github/review-bot.yml` 强制从 base 分支读取。
+- **真能省事的开发者工作流**：局部问题附带 GitHub 原生单/多行 ```` ```suggestion ```` 一键提交修复；跨文件复杂问题附可折叠、一键复制的 **🤖 Prompt for AI agents**；自动读取 Linked Issues、`AGENTS.md` / `CLAUDE.md` 与路径级 `.github/review-bot.yml` 规则，并支持 `@bot pause` / `@bot resume` 与原生 Check Run 一键 Re-run。
 
 ## 核心设计原则
 

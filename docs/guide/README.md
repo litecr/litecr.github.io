@@ -49,6 +49,12 @@ To cut false positives, checkout runners support an optional **independent adver
 - The built-in checkout agent exposes only 4 pure-Node read-only tools (`read_file`, `list_dir`, `glob_files`, `grep_files`) with `realpath` containment, `.git` blocking, and worker-thread regex timeouts — no shell execution and no file writes.
 - `.github/review-bot.yml` is always read from the PR's **base commit** so untrusted forks cannot weaken checks or inject prompts.
 
+### 6. Built for Real Dev Workflows
+- **One-click committable suggestions**: inline findings on localized fixes emit GitHub's native single- and multi-line ```` ```suggestion ```` blocks so authors can commit fixes straight from the PR UI.
+- **Copy-ready AI prompts**: cross-file or architectural findings include a collapsible **🤖 Prompt for AI agents** block ready to paste into your local coding assistant.
+- **Full repository & issue context**: automatically reads linked GitHub issues, `AGENTS.md` / `CLAUDE.md` conventions, and path-scoped `.github/review-bot.yml` rules.
+- **Zero-friction controls**: pause or resume automated reviews per PR with `@bot pause` / `@bot resume`, or force a fresh pass anytime with `@bot review` or GitHub's Check Run **Re-run** button.
+
 ## Next Steps
 
 - Understand how components interact in [Architecture](/guide/architecture.md).
