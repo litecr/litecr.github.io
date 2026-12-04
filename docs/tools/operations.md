@@ -27,7 +27,7 @@ curl -X POST https://<your-worker-domain>/reconcile \
 ## Common Issues & Fixes
 
 ### Runner exits at startup with `legacy Claude Code alias ... is not a valid API model id`
-Since LiteCR unified onto the Vercel AI SDK, bare aliases such as `sonnet`, `opus`, `haiku`, or `[1m]` suffixes are no longer accepted. Set `REVIEW_MODEL` to a full model ID such as `anthropic:claude-sonnet-5-5`, `openai:gpt-5`, or `google:gemini-2.5-flash`.
+LiteCR uses direct provider APIs (BYOA), so legacy Claude Code aliases such as `sonnet`, `opus`, `haiku`, or `[1m]` suffixes are no longer accepted. Set `REVIEW_MODEL` to a full model ID such as `anthropic:claude-sonnet-5-5`, `openai:gpt-5`, or `google:gemini-2.5-flash`.
 
 ### PR was opened, but no review was created
 1. Check `REVIEW_AUTHORS` on the Worker and runner — if non-empty, only listed GitHub logins receive automatic reviews (draft PRs are also skipped automatically).

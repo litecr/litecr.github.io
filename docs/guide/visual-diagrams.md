@@ -5,7 +5,7 @@ Inspired by **PRLens**, LiteCR can automatically generate light- and dark-theme 
 ## How It Works
 
 1. **Diff Pre-Check**: on checkout runners (`self-hosted` or `github-actions`), `@webfuse/archify` evaluates whether the PR diff warrants a diagram (`REVIEW_DIAGRAM=auto` skips tiny or trivial diffs; `always` renders for every PR).
-2. **Structured Extraction + Self-Repair**: the read-only AI SDK agent extracts a multi-view Archify `pr-pack` JSON specification (architecture, sequence, or dataflow views) and renders Camo-safe light + dark SVGs locally inside an isolated temp directory. If layout validation flags an issue, LiteCR runs up to 2 targeted self-repair rounds automatically.
+2. **Structured Extraction + Self-Repair**: the built-in read-only agent extracts a multi-view Archify `pr-pack` JSON specification (architecture, sequence, or dataflow views) and renders Camo-safe light + dark SVGs locally inside an isolated temp directory. If layout validation flags an issue, LiteCR runs up to 2 targeted self-repair rounds automatically.
 3. **Least-Privilege Orphan-Branch Publishing**:
    - Runners remain strictly read-only (`contents: read`). They return the rendered SVG bundle to the Worker (automatically switching from WebSocket to authenticated HTTP upload when payloads exceed 256 KiB).
    - The **Worker** validates SVG safety (stripping scripts, event handlers, external references) and uses a short-lived `contents: write` token to commit the SVGs atomically onto an **orphan branch** (default `pr-review-bot-assets`).

@@ -17,7 +17,7 @@ GitHub App Webhook (HMAC-SHA256)
 └──────┬─────────────────────────┬──────────────────────────┬──────────────┘
        │ WebSocket /connect      │ workflow_dispatch        │ Direct HTTPS
        ▼                         ▼                          ▼
- Self-Hosted / Free VM    GitHub Actions (1-shot /     In-Worker AI SDK
+ Self-Hosted / Free VM    GitHub Actions (1-shot /     In-Worker Direct
  (outbound WS only)       Scale-to-zero Warm Pool)     (diff-only fallback)
        │                         │                          │
        └────────────┬────────────┘                          │
@@ -66,7 +66,7 @@ Before posting a review, the core re-reads the PR head SHA from GitHub:
 ```text
 litecr/
 ├── worker/                   # Cloudflare Worker + Durable Object Hub + scheduler + orphan asset publisher
-├── core/                     # Shared engine: llm.ts (Vercel AI SDK), agent.ts (4 read-only tools),
+├── core/                     # Shared engine: llm.ts (BYOA multi-provider), agent.ts (4 read-only tools),
 │                             # review.ts, verify.ts, diagram.ts, issues.ts, repo-config.ts, prompt.ts
 ├── runner/                   # Self-hosted WebSocket client, warm-pool draining, notifications
 ├── cli.ts                    # Entry point: `runner` (WS daemon/pool) and `run-task <id>` (one-shot)

@@ -1,6 +1,6 @@
 # Runner CLI & Environment
 
-Checkout runners execute reviews on a full shallow checkout of the pull request using the built-in Vercel AI SDK read-only agent (`core/agent.ts`).
+Checkout runners execute reviews on a full shallow checkout of the pull request using the built-in read-only review agent (`core/agent.ts`).
 
 ## CLI Commands
 

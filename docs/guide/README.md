@@ -14,13 +14,15 @@ LiteCR bridges all three: **SaaS-grade review ergonomics, zero SaaS middleman, a
 
 ## Core Design Pillars
 
-### 1. Free-Tier Friendly, Composable Hosting
+### 1. Free-Tier, Serverless Hosting — Cheaper *and* Safer
 The control plane runs on **Cloudflare Workers + SQLite Durable Objects** (free tier eligible), handling webhook signature verification, deduplication, task queuing, and 15-minute reconciliation. Compute is pluggable and composable via a `PROVIDER` tree:
 
-- **In-Worker** (`worker`): zero extra servers — reviews straight from the diff via the Vercel AI SDK.
-- **GitHub Actions Warm Pool** (`github-actions` with `pool: true`): scale-to-zero pooled VMs that hold a WebSocket across back-to-back PRs, with fail-closed `visibility: "public" | "private"` routing so open-source repos use free public minutes while private repos stay on private runners.
+- **In-Worker** (`worker`): zero extra servers — reviews straight from the diff at the edge with your own model API.
+- **GitHub Actions Warm Pool** (`github-actions` with `pool: true`): scale-to-zero ephemeral VMs that hold a WebSocket across back-to-back PRs, with fail-closed `visibility: "public" | "private"` routing so open-source repos use free public minutes while private repos stay on private runners.
 - **Self-Hosted / Free VM** (`self-hosted`): run a lightweight Docker container or Node process on a dev machine or free cloud VM (like Google Cloud's Always Free `e2-micro`). Outbound WebSocket only — no public IP or inbound firewall rules.
 - **Cascade** (`cascade`): automatically fail over from your devbox → Actions Warm Pool → in-Worker fallback.
+
+Beyond **$0 server bills**, this serverless / zero-server design is **inherently safer**: no third-party SaaS servers ever touch your code, no long-lived public servers need OS patching or open inbound ports, and ephemeral Actions VMs leave zero residual state on disk.
 
 ### 2. Follow-Up Review Loop (Inspired by AgentConnect)
 Inspired by [AgentConnect](https://github.com/agentconnect-md/agentconnect), LiteCR treats PR review as a conversation rather than isolated one-off comments:
@@ -36,8 +38,8 @@ Inspired by PRLens, large diffs are much easier to review when you can see the s
 - Checkout runners extract structured architecture / dataflow views and render Camo-safe **light and dark SVGs** locally with `@webfuse/archify`.
 - Instead of uploading diagrams to a third-party image host, the Worker validates the SVGs and commits them atomically to a guarded orphan branch (`pr-review-bot-assets`) inside the repository, maintaining a single sticky PR comment that works seamlessly on **private repositories**.
 
-### 4. Unified Vercel AI SDK & Cross-Family Verifier
-LiteCR removed all external coding CLI dependencies (no Claude Code CLI, Codex CLI, or Copilot CLI lock-in). Every path shares one `<provider>:<model>` syntax across Anthropic, OpenAI, Google Gemini, and any OpenAI-compatible endpoint (OpenRouter, Ollama, Cloudflare AI Gateway, self-hosted proxies).
+### 4. BYOA (Bring Your Own AI) & Cross-Family Verifier
+LiteCR is **BYOA** from top to bottom with zero external coding CLI dependencies (no Claude Code CLI, Codex CLI, or Copilot CLI lock-in). Every path shares one `<provider>:<model>` syntax across Anthropic, OpenAI, Google Gemini, and any OpenAI-compatible endpoint (OpenRouter, Ollama, Cloudflare AI Gateway, self-hosted proxies).
 
 To cut false positives, checkout runners support an optional **independent adversarial Verifier pass** (`REVIEW_VERIFY=all|blocking`) that can use a **different model family** (`REVIEW_VERIFY_MODEL=openai:gpt-5`) to attempt to disprove candidate findings, downgrade overstated severities, and strip faulty code suggestions before anything is posted.
 

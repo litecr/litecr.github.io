@@ -89,7 +89,7 @@ Optional custom base URLs (`ANTHROPIC_BASE_URL`, `OPENAI_BASE_URL`, `GOOGLE_BASE
 
 | Field | Default | Description |
 |---|---|---|
-| `model` | `anthropic:claude-sonnet-5-5` | `<provider>:<model>` spec via Vercel AI SDK |
+| `model` | `anthropic:claude-sonnet-5-5` | BYOA `<provider>:<model>` spec |
 | `maxConcurrency` | `2` | Max simultaneous in-Worker reviews |
 | `maxDiffKB` | `300` | Maximum PR diff size in KB before truncation |
 | `visibility` | *(any)* | Optional `"public"` or `"private"` filter |

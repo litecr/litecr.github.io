@@ -2,10 +2,11 @@
 
 Pull Request（特别是来自 Fork 或外部贡献者的 PR）本质上是**不可信输入**。LiteCR 从第一天起就按纵深防御与最小权限原则设计，确保恶意 PR 无法窃取密钥、执行任意代码或篡改审查规则。
 
-## 1. 零第三方 SaaS 数据边界
+## 1. 免托管、零 SaaS 的最小攻击面边界
 
-- LiteCR 完全自托管在你自己的 Cloudflare 账号与计算节点上；
-- 你的源码与 diff 绝不经过任何 LiteCR 官方或第三方 SaaS 服务器，只在 GitHub、你的 Worker/Runner 与你指定的模型 API 之间流转。
+- LiteCR 完全运行在你自己的 Cloudflare 账号与执行节点上，**零第三方 SaaS** 经手你的代码、diff 或模型 API Key；
+- **免托管天然更安全**：控制面跑在无服务器 Cloudflare Workers 边缘节点，执行面使用用完即毁的 GitHub Actions 临时 VM（零磁盘残留），不需要维护常驻公网服务器与操作系统补丁；即使搭配 `self-hosted` 容器也仅发起**出站 WebSocket**，**零入站公网端口暴露**；
+- 源码与 diff 只在 GitHub、你自己的 Worker/Runner 与你配置的 BYOA 模型端点之间流转。
 
 ## 2. 最小权限令牌隔离
 

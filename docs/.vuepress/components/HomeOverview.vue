@@ -16,8 +16,8 @@ const copy = computed(() =>
         cols: ['维度', 'LiteCR', 'SaaS Bot（CodeRabbit 等）', '一次性 Action（PR-Agent 等）', '单机工具（AgentConnect 等）'],
         rows: [
           ['基础设施成本', '免费起步（CF Worker + Actions Warm Pool / 免费 VM）', '按席位订阅收费', '仅消耗 Actions 分钟数', '需常驻个人电脑或付费 VPS'],
-          ['代码与隐私', '零 SaaS 中转，仅连你自己选的模型 API', '源码与 diff 经第三方平台', '留在 GitHub 与模型 API', '留在本地机器'],
-          ['模型与引擎', '统一 Vercel AI SDK，无 CLI 锁死，支持跨家族混搭', '黑盒路由，不可自带本地代理', '常绑定单一 CLI 或有限封装', '常绑定特定 Coding CLI'],
+          ['代码与安全边界', '免托管无公网入口、零 SaaS 中转，仅连你自己选的模型 API', '源码与 diff 经第三方 SaaS 平台', '留在 GitHub 与模型 API', '需自行守护常驻主机与本地凭据'],
+          ['模型选择（BYOA）', 'BYOA：自带任意模型 / API / 兼容网关，支持跨家族混搭', '黑盒路由，不可自带本地代理', '常绑定单一 CLI 或有限封装', '常绑定特定 Coding CLI'],
           ['跨轮记忆 & 自动 Resolve', '无状态跨 Provider 记忆，回复后核实并自动 resolve', '支持，但平台锁定', '通常无跨轮状态与自动 resolve', '依赖单机长期会话'],
           ['降误报机制', '独立只读对抗式 Verifier（可跨模型家族）', '黑盒过滤', '单次调用为主', '单次或同会话'],
           ['可视化 PR 架构图', '孤立分支 SVG，私有仓原生安全，零外部图床', 'Mermaid 简图或外链', '通常不含', '依赖外链或人工运行'],
@@ -61,8 +61,8 @@ const copy = computed(() =>
         cols: ['Capability', 'LiteCR', 'SaaS Bots (CodeRabbit, etc.)', 'One-shot Actions', 'Local-only Tools'],
         rows: [
           ['Hosting cost', 'Free to start (CF Worker + Actions Warm Pool / free VM)', 'Per-seat monthly pricing', 'Actions minutes only', 'Always-on desktop or paid VPS'],
-          ['Code privacy', 'Zero SaaS middleman; talks only to your model API', 'Code & diffs sent to 3rd-party SaaS', 'Stays in GitHub + model API', 'Stays on local machine'],
-          ['Model & engine', 'Unified Vercel AI SDK, no CLI lock-in, mix providers', 'Opaque model routing', 'Often tied to one CLI or wrapper', 'Often tied to one coding CLI'],
+          ['Privacy & attack surface', 'Serverless & zero-SaaS; no open ports, talks only to your model API', 'Code & diffs sent to 3rd-party SaaS', 'Stays in GitHub + model API', 'Self-managed always-on host & local creds'],
+          ['Model flexibility (BYOA)', 'BYOA: any provider, API key, or proxy; mix across stages', 'Opaque model routing', 'Often tied to one CLI or wrapper', 'Often tied to one coding CLI'],
           ['Follow-up & auto-resolve', 'Stateless cross-provider memory + auto-resolve threads', 'Supported, vendor-locked', 'Usually stateless per commit', 'Depends on local sticky session'],
           ['False-positive control', 'Independent read-only adversarial Verifier (cross-family)', 'Black-box heuristics', 'Single-pass review', 'Single session'],
           ['Visual PR diagrams', 'Orphan-branch SVGs, private-repo safe, no image host', 'Basic Mermaid or hosted URL', 'Usually none', 'External upload or manual'],
@@ -176,9 +176,9 @@ const copy = computed(() =>
           <text x="572" y="122" class="lcr-tag">SCALE-TO-ZERO · PUBLIC / PRIVATE SPLIT</text>
           <text x="572" y="144" class="lcr-title">GitHub Actions Warm Pool</text>
 
-          <!-- Provider 3: In-Worker AI SDK -->
+          <!-- Provider 3: In-Worker Direct Review -->
           <rect x="554" y="180" width="310" height="64" rx="10" class="lcr-box" />
-          <text x="572" y="204" class="lcr-tag">ZERO INFRA FALLBACK · VERCEL AI SDK</text>
+          <text x="572" y="204" class="lcr-tag">ZERO INFRA FALLBACK · BYOA</text>
           <text x="572" y="226" class="lcr-title">In-Worker Direct Review</text>
         </svg>
         <div class="lcr-arch-footer">

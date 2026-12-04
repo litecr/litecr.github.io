@@ -34,12 +34,12 @@ GitHub Webhooks / Cron (每 15 分钟)
 3. **短时令牌签发**：App 私钥只存在于 Worker Secret。每分配一个任务，Worker 只为该仓库签发 1 小时有效的 `contents: read` 令牌；`contents: write` 仅在 Worker 内部极短时间用于 resolve 已确认的 thread 或原子写入校验后的 SVG。
 4. **15 分钟 Cron 对账**：即使遇到 webhook 丢失、runner 断网或 Actions 排队超时，定时对账也会自动补单、清理超时任务、通知异常并按级联策略切换执行器。
 
-## 执行面（纯 Vercel AI SDK）
+## 执行面（BYOA 统一引擎）
 
 所有执行器共用 `core/llm.ts` 与结构化输出协议，彻底告别外部 CLI 依赖：
 
-- **Checkout Runners**（`self-hosted`、`github-actions` 单次/热池）：浅克隆目标仓库到共享 bare mirror，为每次审查创建独立只读 worktree，给 Vercel AI SDK agent 暴露 **4 个纯 Node 只读工具**（`read_file`、`list_dir`、`glob_files`、`grep_files`），并可选执行对抗式 **Verifier** 与 **Diagram** 阶段。
-- **In-Worker Provider**（`worker`）：直接在 Cloudflare Worker 内通过 GitHub API 获取 diff 与必要上下文并调用 AI SDK 完成审查，零额外算力，非常适合快速上手或作为最后一级兜底。
+- **Checkout Runners**（`self-hosted`、`github-actions` 单次/热池）：浅克隆目标仓库到共享 bare mirror，为每次审查创建独立只读 worktree，给内置只读审查 agent 暴露 **4 个纯 Node 只读工具**（`read_file`、`list_dir`、`glob_files`、`grep_files`），并可选执行对抗式 **Verifier** 与 **Diagram** 阶段。
+- **In-Worker Provider**（`worker`）：直接在 Cloudflare Worker 内通过 GitHub API 获取 diff 与必要上下文并直连你配置的模型 API 完成审查，零额外算力，非常适合快速上手或作为最后一级兜底。
 
 ## 为什么「无状态」是关键
 

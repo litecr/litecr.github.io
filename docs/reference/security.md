@@ -2,10 +2,11 @@
 
 Pull requests — especially from forks or external contributors — are **untrusted input**. LiteCR is architected around defense-in-depth and least privilege so an adversarial PR cannot steal keys, execute arbitrary code, or poison review rules.
 
-## 1. Zero-SaaS Data Boundary
+## 1. Serverless & Zero-SaaS Data Boundary
 
-- LiteCR is self-hosted in your own Cloudflare account and runner compute.
-- Your source code and diffs are never sent to any LiteCR-operated server; they only travel between GitHub, your Worker/runner, and the LLM API endpoint you configure.
+- LiteCR is self-hosted in your own Cloudflare account and runner compute — **zero third-party SaaS** ever handles your code, diffs, or API keys.
+- **Minimal attack surface by architecture**: running serverless on Cloudflare Workers + ephemeral GitHub Actions VMs means no long-lived public servers to patch, no residual state left on disk after an Actions job exits, and even `self-hosted` runners use outbound-only WebSockets with **zero open inbound ports**.
+- Your source code and diffs only travel between GitHub, your own Worker/runner, and the BYOA model endpoint you configure.
 
 ## 2. Least-Privilege Token Isolation
 

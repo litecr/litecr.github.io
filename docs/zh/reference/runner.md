@@ -1,6 +1,6 @@
 # Runner CLI 与环境变量
 
-Checkout Runner 会在浅克隆的 PR 只读 worktree 上运行内置的 Vercel AI SDK 审查引擎（`core/agent.ts`）。
+Checkout Runner 会在浅克隆的 PR 只读 worktree 上运行内置的只读审查引擎（`core/agent.ts`）。
 
 ## CLI 命令
 

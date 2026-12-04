@@ -89,7 +89,7 @@ Cloudflare Worker（`worker/`）是 LiteCR 的持久化控制面，通过 `worke
 
 | 字段 | 默认值 | 说明 |
 |---|---|---|
-| `model` | `anthropic:claude-sonnet-5-5` | Vercel AI SDK `<provider>:<model>` 标识 |
+| `model` | `anthropic:claude-sonnet-5-5` | BYOA `<provider>:<model>` 模型标识 |
 | `maxConcurrency` | `2` | Worker 内最大并发审查数 |
 | `maxDiffKB` | `300` | 送审 diff 的最大体积（KB） |
 | `visibility` | *（不限）* | 可选 `"public"` 或 `"private"` 过滤 |

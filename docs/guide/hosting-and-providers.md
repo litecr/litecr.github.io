@@ -1,6 +1,6 @@
 # Free Hosting & Providers
 
-LiteCR is built so that **you only pay for LLM tokens** (or use free-tier APIs) while keeping hosting cost at **$0**.
+LiteCR is built so that **you only pay for LLM tokens** (or use free-tier APIs) while keeping hosting cost at **$0** — and **shrinking your attack surface at the same time**. Running serverless on your own Cloudflare account and ephemeral GitHub Actions VMs means zero third-party SaaS middlemen, zero long-lived public servers to patch, and zero open inbound ports.
 
 The Cloudflare Worker control plane runs comfortably within Cloudflare's Free plan (Workers + SQLite Durable Objects + Cron Triggers). For executing reviews, pick any of the four composable providers below — or combine them with `cascade`.
 
@@ -172,7 +172,7 @@ node cli.ts runner
 
 ## 3. In-Worker Direct Review (`worker`)
 
-The default provider (`{"type":"worker"}`) requires **no runner at all**. The Cloudflare Worker fetches the PR diff via GitHub API and calls the Vercel AI SDK directly from the edge.
+The default provider (`{"type":"worker"}`) requires **no runner at all**. The Cloudflare Worker fetches the PR diff via GitHub API and calls your configured model API directly from the edge.
 
 ```json
 {

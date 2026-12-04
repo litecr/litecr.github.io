@@ -1,6 +1,6 @@
-# Models & Adversarial Verifier
+# BYOA Models & Adversarial Verifier
 
-LiteCR uses the **[Vercel AI SDK](https://ai-sdk.dev)** across every execution path — Cloudflare Worker, self-hosted runners, and GitHub Actions. There is no external coding CLI to install, authenticate, or keep updated.
+LiteCR is **BYOA (Bring Your Own AI)** across every execution path — Cloudflare Worker, self-hosted runners, and GitHub Actions. Bring your own API keys or OpenAI/Anthropic-compatible gateway with zero vendor or coding-CLI lock-in.
 
 ## Unified `<provider>:<model>` Syntax
 
@@ -45,7 +45,7 @@ ANTHROPIC_API_KEY=none
 
 ## Read-Only Checkout Agent Loop
 
-On checkout runners (`self-hosted` and `github-actions`), LiteCR runs an in-process AI SDK agent loop (`core/agent.ts`) equipped with four pure-Node read-only tools confined to the PR worktree:
+On checkout runners (`self-hosted` and `github-actions`), LiteCR runs a built-in read-only review agent (`core/agent.ts`) equipped with four pure-Node tools confined to the PR worktree:
 
 1. `read_file`: read file slices by line range
 2. `list_dir`: inspect directory listings

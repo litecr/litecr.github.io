@@ -27,7 +27,7 @@ curl -X POST https://<你的-worker-域名>/reconcile \
 ## 常见问题排查
 
 ### Runner 启动报错 `legacy Claude Code alias ... is not a valid API model id`
-LiteCR 已统一到 Vercel AI SDK，不再支持旧版 Claude Code 别名（如 `sonnet`、`opus`、`haiku` 或 `[1m]` 后缀）。请把 `REVIEW_MODEL` 改为完整模型 ID，例如 `anthropic:claude-sonnet-5-5`、`openai:gpt-5` 或 `google:gemini-2.5-flash`。
+LiteCR 采用 BYOA 直连各厂商 API，不再支持旧版 Claude Code 别名（如 `sonnet`、`opus`、`haiku` 或 `[1m]` 后缀）。请把 `REVIEW_MODEL` 改为完整模型 ID，例如 `anthropic:claude-sonnet-5-5`、`openai:gpt-5` 或 `google:gemini-2.5-flash`。
 
 ### 打开了 PR 但没有自动触发审查
 1. 检查 Worker 与 Runner 的 `REVIEW_AUTHORS`：非空时仅自动审查列表中的作者（草稿 PR 也会自动跳过）。

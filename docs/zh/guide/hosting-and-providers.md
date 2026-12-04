@@ -1,6 +1,6 @@
 # 免费托管与执行器
 
-LiteCR 的控制面常驻在 **Cloudflare Workers 免费层**（每天 10 万次请求 + SQLite Durable Objects 免费额度）。执行面通过 `PROVIDER` JSON 路由树自由组合，绝大多数个人与小团队都能做到 **0 美元基础设施费用**。
+LiteCR 的控制面常驻在 **Cloudflare Workers 免费层**（每天 10 万次请求 + SQLite Durable Objects 免费额度）。执行面通过 `PROVIDER` JSON 路由树自由组合，绝大多数个人与小团队都能做到 **0 美元基础设施费用**——同时获得**免托管带来的天然安全优势**：代码不经过任何第三方 SaaS，没有暴露在公网的常驻服务器需要打补丁或维护防火墙，GitHub Actions 临时 VM 用完即销毁，连 `self-hosted` 容器也仅发起出站 WebSocket 无需开放入站端口。
 
 ## 四种执行器对比
 
@@ -30,23 +30,32 @@ on:
     inputs:
       task_id:
         required: false
-        default: ""
-      pool:
+        type: string
+      mode:
         required: false
-        default: "false"
+        default: one-shot
+        type: string
+      pool_group:
+        required: false
+        type: string
+      boot_id:
+        required: false
+        type: string
       idle_timeout_sec:
         required: false
-        default: "300"
+        type: string
       max_runtime_sec:
         required: false
-        default: "2700"
+        type: string
 
 jobs:
   review:
     uses: litecr/litecr/.github/workflows/review.yml@main
     with:
       task_id: ${{ inputs.task_id }}
-      pool: ${{ inputs.pool }}
+      mode: ${{ inputs.mode }}
+      pool_group: ${{ inputs.pool_group }}
+      boot_id: ${{ inputs.boot_id }}
       idle_timeout_sec: ${{ inputs.idle_timeout_sec }}
       max_runtime_sec: ${{ inputs.max_runtime_sec }}
       review_model: anthropic:claude-sonnet-5-5

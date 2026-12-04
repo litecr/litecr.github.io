@@ -1,6 +1,6 @@
-# 多模型引擎与对抗式 Verifier
+# BYOA 多模型与对抗式 Verifier
 
-LiteCR 已全面统一到 **Vercel AI SDK**（`core/llm.ts`），彻底移除对外部 CLI（Claude Code、Codex、Copilot CLI 等）的依赖。无论是 Worker 直审、GitHub Actions 热池还是 Self-Hosted 容器，都使用同一套简洁的模型配置语法。
+LiteCR 原生支持 **BYOA（Bring Your Own AI，自带任意模型与 API）**，彻底移除对外部 CLI（Claude Code、Codex、Copilot CLI 等）的绑定。无论是 Worker 直审、GitHub Actions 热池还是 Self-Hosted 容器，都使用同一套简洁的模型配置语法。
 
 ## 统一的 `<provider>:<model>` 语法
 
@@ -14,7 +14,7 @@ LiteCR 已全面统一到 **Vercel AI SDK**（`core/llm.ts`），彻底移除对
 不写前缀时默认解析为 `anthropic:`（例如 `claude-sonnet-5-5` 等价于 `anthropic:claude-sonnet-5-5`）。
 
 ::: warning 请使用完整的 API 模型 ID
-统一到 AI SDK 后，旧版 Claude Code 的短别名（如 `sonnet`、`opus`、`haiku` 或 `[1m]` 后缀）不再有效，启动时会直接报错提醒，避免跑完半天才 404。
+请直接使用完整的 API 模型 ID（如 `anthropic:claude-sonnet-5-5`、`openai:gpt-5`、`google:gemini-2.5-pro`）。旧版 Claude Code 的短别名（如 `sonnet`、`opus`、`haiku` 或 `[1m]` 后缀）不再有效，启动时会直接报错提醒，避免跑完半天才 404。
 :::
 
 ## 三阶段自由混搭

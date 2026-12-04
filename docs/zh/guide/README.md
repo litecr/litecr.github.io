@@ -12,10 +12,10 @@
 
 **LiteCR 把开源生态里的最佳想法融合到一个无状态、按需零成本的架构中：**
 
-- **免费托管优先**：控制面直接跑在 **Cloudflare Workers + SQLite Durable Objects** 免费层；执行面可以自由组合 **Worker 内直审**、**GitHub Actions 缩容到 0 热池**（公开仓无限免费分钟数）或 **Self-Hosted 容器**（闲置开发机 / Google Cloud Always Free `e2-micro` VM）。
-- **受 [AgentConnect](https://github.com/agentconnect) 启发的跟进闭环 — 升级为完全无状态**：把 GitHub 自身作为唯一真相源。LiteCR 在新提交上追踪 `Previous findings`、识别开发者在 thread 里的回复并在最新 `HEAD` 核实后**自动 resolve thread**，且自带 `revision fence` 防止并发产生过时评论。
-- **受 [PRLens](https://github.com/prlens) 启发的可视化 PR 架构图 — 私有仓原生安全**：为非平凡 PR 自动生成明/暗双主题 SVG 架构/数据流图，但**不传任何第三方图床**，而是由 Worker 把校验后的 SVG 原子写入孤立分支，直接通过 GitHub 原生 `raw` 链接渲染。
-- **纯 Vercel AI SDK 多模型 + 跨家族对抗式 Verifier**：不再依赖 Claude Code / Codex / Copilot CLI。一套 `<provider>:<model>` 语法通吃 Anthropic、OpenAI、Google Gemini 与任意 OpenAI 兼容网关，并支持用第二个独立模型专门证伪初审 finding、压低误报率。
+- **免托管免费运行，成本为零且更安全**：控制面跑在 **Cloudflare Workers + SQLite Durable Objects** 免费层；执行面可自由组合 **Worker 内直审**、用完即毁的 **GitHub Actions 缩容到 0 热池**（公开仓无限免费分钟数）或免公网 IP 的 **Self-Hosted 容器**（闲置开发机 / Google Cloud Always Free `e2-micro`）。免托管不仅省去服务器费用，还直接缩小攻击面——零第三方 SaaS 经手、无常驻公网服务器需打补丁、无入站端口暴露，且 Actions 临时 VM 用完即销毁。
+- **受 [AgentConnect](https://github.com/agentconnect-md/agentconnect) 启发的跟进闭环 — 升级为完全无状态**：把 GitHub 自身作为唯一真相源。LiteCR 在新提交上追踪 `Previous findings`、识别开发者在 thread 里的回复并在最新 `HEAD` 核实后**自动 resolve thread**，且自带 `revision fence` 防止并发产生过时评论。
+- **受 PRLens 启发的可视化 PR 架构图 — 私有仓原生安全**：为非平凡 PR 自动生成明/暗双主题 SVG 架构/数据流图，但**不传任何第三方图床**，而是由 Worker 把校验后的 SVG 原子写入孤立分支，直接通过 GitHub 原生 `raw` 链接渲染。
+- **BYOA（自带任意 AI / API）+ 跨家族对抗式 Verifier**：不再依赖 Claude Code / Codex / Copilot CLI。一套 `<provider>:<model>` 语法通吃 Anthropic、OpenAI、Google Gemini 与任意 OpenAI 兼容网关，并支持用第二个独立模型专门证伪初审 finding、压低误报率。
 - **纵深只读安全边界**：App 私钥永不离开 Worker；runner 只拿到单仓 1 小时 `contents: read` token 与 4 个纯 Node 只读工具（无 Shell、禁写、防 symlink 逃逸、ReDoS 独立线程强杀）；`.github/review-bot.yml` 强制从 base 分支读取。
 
 ## 核心设计原则
