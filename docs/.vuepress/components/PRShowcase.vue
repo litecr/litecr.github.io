@@ -46,8 +46,6 @@ async function copyAgentPrompt() {
 const copy = computed(() =>
   isZh.value
     ? {
-        heading: '看看它在 GitHub PR 里长什么样',
-        sub: '以下展示 LiteCR 在真实 PR 里的输出形态：分级行内评论（P1 / P2 / P3）与一键采纳建议、跨轮跟进自动 Resolve 直到 APPROVED，以及私有仓原生的明暗双主题架构图。',
         tabs: [
           { id: 'comments' as const, label: '行内评论', badge: 'P1 · P2 · P3', badgeClass: 'b-p1' },
           { id: 'approved' as const, label: '跟进闭环', badge: 'APPROVED', badgeClass: 'b-ok' },
@@ -92,8 +90,6 @@ const copy = computed(() =>
         openFull: '新标签查看原图 ↗',
       }
     : {
-        heading: 'What LiteCR Looks Like in Your PR',
-        sub: 'Preview real LiteCR output inside GitHub: prioritized inline comments (P1 / P2 / P3) with one-click suggestions, stateless follow-up verification to APPROVED, and private-repo-safe light/dark PR diagrams.',
         tabs: [
           { id: 'comments' as const, label: 'Inline Comments', badge: 'P1 · P2 · P3', badgeClass: 'b-p1' },
           { id: 'approved' as const, label: 'Follow-Up Loop', badge: 'APPROVED', badgeClass: 'b-ok' },
@@ -141,13 +137,8 @@ const copy = computed(() =>
 </script>
 
 <template>
-  <section class="lcr-section lcr-showcase-section">
-    <div class="lcr-showcase-head">
-      <div>
-        <h2>{{ copy.heading }}</h2>
-        <p class="lcr-lead">{{ copy.sub }}</p>
-      </div>
-
+  <section class="lcr-showcase-section">
+    <div class="lcr-showcase-tabs">
       <div class="lcr-tab-bar" role="tablist">
         <button
           v-for="t in copy.tabs"
@@ -385,36 +376,14 @@ const copy = computed(() =>
 </template>
 
 <style scoped>
-.lcr-section {
-  padding: 1.6rem 0 1.4rem;
+.lcr-showcase-section {
+  padding: 0 0 2.4rem;
 }
 
-.lcr-section h2 {
-  font-size: 1.5rem;
-  border-bottom: none;
-  margin-top: 0;
-  margin-bottom: 0.5rem;
-}
-
-.lcr-lead {
-  color: var(--litecr-muted);
-  margin-top: 0;
-  margin-bottom: 1.4rem;
-  max-width: 50rem;
-  line-height: 1.65;
-}
-
-.lcr-showcase-head {
+.lcr-showcase-tabs {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem 1.5rem;
-  margin-bottom: 1.15rem;
-}
-
-.lcr-showcase-head .lcr-lead {
-  margin-bottom: 0;
+  justify-content: flex-start;
+  margin-bottom: 0.9rem;
 }
 
 .lcr-tab-bar {
