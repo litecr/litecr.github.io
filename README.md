@@ -1,13 +1,20 @@
-# LiteCR Website
+# LiteCR Website & Documentation
 
-Product landing page for **[LiteCR](https://github.com/litecr/litecr)** — the self-hosted, zero-SaaS AI pull request review engine.
+Official website and bilingual (English / 中文) documentation for **[LiteCR](https://github.com/litecr/litecr)** — built with **VuePress 2**.
 
 Live at **[https://litecr.github.io/](https://litecr.github.io/)**.
 
-## Local preview
+## Local development
 
 ```bash
-python3 -m http.server 8080
+npm install
+npm run docs:dev
 ```
 
-Zero build step, zero runtime dependencies. Defaults to English (`EN / 中文` toggle in the top bar, or `?lang=en` / `?lang=zh`).
+## Production build
+
+```bash
+npm run docs:build
+```
+
+Output is emitted to `docs/.vuepress/dist/` and deployed automatically to GitHub Pages via `.github/workflows/pages.yml`.
