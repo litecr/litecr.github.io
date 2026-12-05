@@ -8,7 +8,8 @@ Cloudflare Worker（`worker/`）是 LiteCR 的持久化控制面，通过 `worke
 |---|---|---|
 | `GITHUB_WEBHOOK_SECRET` | 必填 | 校验 GitHub Webhook 请求头 `X-Hub-Signature-256` 的共享密钥 |
 | `GITHUB_APP_PRIVATE_KEY` | 必填 | GitHub App 的 `.pem` 私钥（永不离开 Worker） |
-| `RUNNER_TOKEN` | 必填 | 高强度随机串，用于鉴权 Self-Hosted WebSocket、Actions 任务领取及 `/status`、`/reconcile` 接口 |
+| `RUNNER_TOKEN` | 必填 | 高强度随机串，用于鉴权 Self-Hosted WebSocket、Actions 任务领取、`/status`、`/reconcile` 以及 `/admin` 默认登录口令 |
+| `ADMIN_TOKEN` | 可选 | 专用于内置 `/admin` 控制台的登录口令（未设置时自动复用 `RUNNER_TOKEN`） |
 | `ANTHROPIC_API_KEY` | 使用 `worker` + `anthropic:` 时必填 | Worker 内直审调用 Anthropic 的 API Key |
 | `OPENAI_API_KEY` | 使用 `worker` + `openai:` 时必填 | Worker 内直审调用 OpenAI 的 API Key |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | 使用 `worker` + `google:` 时必填 | Worker 内直审调用 Google Gemini 的 API Key |
@@ -22,12 +23,17 @@ Cloudflare Worker（`worker/`）是 LiteCR 的持久化控制面，通过 `worke
 |---|---|---|
 | `BOT_SLUG` | *（必填）* | GitHub App slug（用于 `@<slug> review` 命令与 `<slug>[bot]` 身份识别） |
 | `GITHUB_APP_ID` | *（必填）* | 数字型 GitHub App ID |
-| `REVIEW_AUTHORS` | `""` *（所有人）* | 逗号分隔的 GitHub 用户名列表，仅自动审查这些作者的 PR |
-| `PROVIDER` | `{"type":"worker"}` | JSON 格式的执行器路由树（见下方 schema） |
-| `CHECK` | `info` | Check Run 与审查结论模式：`off` · `info` · `strict` · `full` |
-| `DIAGRAMS` | `off` | 是否启用孤立分支可视化 PR 架构图发布：`off` · `on` |
-| `DIAGRAM_BRANCH` | `pr-review-bot-assets` | `DIAGRAMS=on` 时存放 PR SVG 图的孤立分支名 |
-| `NOTIFY_WEBHOOK` | `""` | 可选告警 Webhook URL，任务卡住或失败时发送 `{"text": "..."}` JSON |
+| `REVIEW_AUTHORS` | `""` *（所有人）* | 逗号分隔的 GitHub 用户名列表，仅自动审查这些作者的 PR *（可在 `/admin` 热修改）* |
+| `PROVIDER` | `{"type":"worker"}` | JSON 格式的执行器路由树（见下方 schema） *（可在 `/admin` 热修改）* |
+| `CHECK` | `info` | Check Run 与审查结论模式：`off` · `info` · `strict` · `full` *（可在 `/admin` 热修改）* |
+| `DIAGRAMS` | `off` | 是否启用孤立分支可视化 PR 架构图发布：`off` · `on` *（可在 `/admin` 热修改）* |
+| `DIAGRAM_BRANCH` | `pr-review-bot-assets` | `DIAGRAMS=on` 时存放 PR SVG 图的孤立分支名 *（可在 `/admin` 热修改）* |
+| `NOTIFY_WEBHOOK` | `""` | 可选告警 Webhook URL，任务卡住或失败时发送 `{"text": "..."}` JSON *（可在 `/admin` 热修改）* |
+| `ADMIN_ENABLED` | `on` | 设为 `off` 可完全关闭内置 `/admin` 控制台路由 |
+
+::: tip 通过 `/admin` 热覆盖环境变量
+标有“可在 `/admin` 热修改”的变量均可直接在 `https://<你的-worker-域名>/admin` 中保存至 Hub Durable Object SQLite（`kv` 表），无需重新部署即刻生效，且随时可一键恢复为 `wrangler.jsonc` 默认值。高敏 Secrets 始终仅留在 Cloudflare Secrets 中，绝不落库也不回显。
+:::
 
 ## `PROVIDER` JSON 结构
 

@@ -82,7 +82,7 @@ export default defineUserConfig({
           { text: 'Guide', link: '/guide/', activeMatch: '^/guide/' },
           { text: 'Quick Start', link: '/guide/quick-start.html' },
           { text: 'Reference', link: '/reference/worker.html', activeMatch: '^/reference/' },
-          { text: 'Config Generator', link: '/tools/config-generator.html', activeMatch: '^/tools/' },
+          { text: 'Admin & Ops', link: '/tools/operations.html', activeMatch: '^/tools/' },
         ],
         sidebar: {
           '/': [
@@ -108,10 +108,9 @@ export default defineUserConfig({
               ],
             },
             {
-              text: 'Tools & Operations',
+              text: 'Admin & Operations',
               items: [
-                { text: 'Interactive Config Generator', link: '/tools/config-generator.html' },
-                { text: 'Operations & Troubleshooting', link: '/tools/operations.html' },
+                { text: 'Worker /admin Panel & Ops', link: '/tools/operations.html' },
               ],
             },
           ],
@@ -143,7 +142,7 @@ export default defineUserConfig({
           { text: '指南', link: '/zh/guide/', activeMatch: '^/zh/guide/' },
           { text: '快速开始', link: '/zh/guide/quick-start.html' },
           { text: '参考手册', link: '/zh/reference/worker.html', activeMatch: '^/zh/reference/' },
-          { text: '配置生成器', link: '/zh/tools/config-generator.html', activeMatch: '^/zh/tools/' },
+          { text: '控制台与运维', link: '/zh/tools/operations.html', activeMatch: '^/zh/tools/' },
         ],
         sidebar: {
           '/zh/': [
@@ -169,10 +168,9 @@ export default defineUserConfig({
               ],
             },
             {
-              text: '工具与运维',
+              text: '控制台与运维',
               items: [
-                { text: '交互式配置生成器', link: '/zh/tools/config-generator.html' },
-                { text: '运维与排障指南', link: '/zh/tools/operations.html' },
+                { text: '内置 /admin 控制台与运维', link: '/zh/tools/operations.html' },
               ],
             },
           ],

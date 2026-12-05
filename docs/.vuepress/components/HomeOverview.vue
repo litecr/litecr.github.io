@@ -39,18 +39,18 @@ const copy = computed(() =>
           {
             num: '02',
             title: '部署 Cloudflare Worker',
-            desc: '免费层跑起控制面与 SQLite Durable Object，App 私钥永不离开边缘节点。',
-            link: '/zh/guide/quick-start.html#_2-部署-cloudflare-worker',
+            desc: '免费层跑起控制面、SQLite Durable Object 与内置 /admin 控制台，私钥永不离开边缘节点。',
+            link: '/zh/guide/quick-start.html',
           },
           {
             num: '03',
-            title: '选择免费执行层',
-            desc: '从 Worker 直审、GitHub Actions Warm Pool、免费容器或 Cascade 组合中任选其一。',
-            link: '/zh/guide/hosting-and-providers.html',
+            title: '在 /admin 可视化调配执行层',
+            desc: '零重部署热切 Worker 直审、GitHub Actions 热池、免费容器或 Cascade 组合，并实时查看任务状态。',
+            link: '/zh/tools/operations.html',
           },
         ],
         ctaPrimary: { text: '阅读完整指南', href: '/zh/guide/' },
-        ctaSecondary: { text: '打开配置生成器', href: '/zh/tools/config-generator.html' },
+        ctaSecondary: { text: '内置 /admin 控制台与运维', href: '/zh/tools/operations.html' },
         credits:
           '设计灵感致敬 AgentConnect（跟进式审查闭环与 Check 体验）、PRLens（可视化 PR 架构图）及现代 AI 代码审查社区实践，并针对无状态跨 Provider、私有仓安全与零成本自托管重新架构。',
       }
@@ -84,18 +84,18 @@ const copy = computed(() =>
           {
             num: '02',
             title: 'Deploy the Cloudflare Worker',
-            desc: 'Run the durable control plane on Cloudflare Workers free tier; your private key never leaves it.',
-            link: '/guide/quick-start.html#_2-deploy-the-cloudflare-worker',
+            desc: 'Run the durable control plane, SQLite DO, and built-in /admin panel on Workers free tier.',
+            link: '/guide/quick-start.html',
           },
           {
             num: '03',
-            title: 'Pick Your Free Compute Layer',
-            desc: 'Start in-Worker, scale with a GitHub Actions Warm Pool, attach a free VM/devbox, or cascade all three.',
-            link: '/guide/hosting-and-providers.html',
+            title: 'Configure Live via /admin',
+            desc: 'Tune checks, authors, diagrams, and compute providers (Worker, Actions Warm Pool, or self-hosted) live with zero redeploys.',
+            link: '/tools/operations.html',
           },
         ],
         ctaPrimary: { text: 'Read the Guide', href: '/guide/' },
-        ctaSecondary: { text: 'Open Config Generator', href: '/tools/config-generator.html' },
+        ctaSecondary: { text: 'Worker /admin Panel & Ops', href: '/tools/operations.html' },
         credits:
           'Inspired by AgentConnect (follow-up review loops and check lifecycle), PRLens (visual PR understanding), and modern AI review workflows — re-architected from scratch for stateless cross-provider execution, private-repo safety, and $0 hosting.',
       }

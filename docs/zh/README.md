@@ -15,9 +15,6 @@ hero:
     - theme: alt
       text: 为什么选 LiteCR
       link: /zh/guide/
-    - theme: alt
-      text: 配置生成器
-      link: /zh/tools/config-generator.html
 ---
 
 <HomeOverview lang="zh" />

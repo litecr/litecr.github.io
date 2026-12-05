@@ -62,13 +62,16 @@ npx wrangler deploy
   - **Actions**：`Read & write`（仅在使用 `github-actions` 执行器时需要）
 - **Subscribe to events（订阅事件）**：`Pull request`、`Issue comment`、`Pull request review comment`、`Check run`
 
-创建完成后记下 **App ID** 与 **App slug**，点击 **Generate a private key** 下载 `.pem` 私钥并安装到目标仓库。也可以前往 [交互式配置生成器](/zh/tools/config-generator.md) 直接生成完整的 `wrangler.jsonc`。
+创建完成后记下 **App ID** 与 **App slug**，点击 **Generate a private key** 下载 `.pem` 私钥并安装到目标仓库。完成下方 Worker 部署后，所有运行时配置都可直接在内置 **`/admin`** 控制台热修改。
 
 </details>
 
 ## 第 3 步：验证运行（并按需接入 Checkout Runner）
 
-1. 用 `POST /status` 检查 Worker 状态：
+1. 打开内置 **`https://<你的域名>/admin`** 控制台，输入 `ADMIN_TOKEN`（未单独设置时默认复用 `RUNNER_TOKEN`）登录：
+   - 直接可视化修改 `CHECK`、`REVIEW_AUTHORS`、`DIAGRAMS`、`DIAGRAM_BRANCH`、`NOTIFY_WEBHOOK` 与 `PROVIDER` 拓扑，持久化到 Durable Object SQLite，**保存即生效，无需重新 `wrangler deploy`**。
+   - 实时查看在线 Runner、任务统计与最近审查记录，并支持一键触发 `Reconcile`。
+   - 如偏好命令行，也可用 `POST /status` 检查状态：
 
 ```bash
 curl -X POST https://<你的域名>/status \
@@ -76,4 +79,4 @@ curl -X POST https://<你的域名>/status \
 ```
 
 2. 打开一个 PR（或在已有 PR 评论 `@<你的-bot-slug> review`），你会看到 bot 回复 👀、`pr-review-bot` Check Run 变绿并输出行内审查意见。
-3. 当你需要**全量代码只读检索、跨家族 Verifier 二次核查以及可视化 PR 架构图**时，前往 [免费托管与执行器](/zh/guide/hosting-and-providers.md) 接入 **GitHub Actions 热池** 或 **Self-Hosted 容器**（无需改动任何 GitHub App 设置）。
+3. 当你需要**全量代码只读检索、跨家族 Verifier 二次核查以及可视化 PR 架构图**时，前往 [免费托管与执行器](/zh/guide/hosting-and-providers.md) 接入 **GitHub Actions 热池** 或 **Self-Hosted 容器**（无需改动任何 GitHub App 设置），或在 [内置 `/admin` 控制台与运维](/zh/tools/operations.md) 了解更多面板能力。

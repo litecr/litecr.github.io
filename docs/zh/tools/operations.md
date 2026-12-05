@@ -1,6 +1,38 @@
-# 运维与排障指南
+# 内置 `/admin` 控制台与运维
 
-Cloudflare Worker 提供两个受 `Authorization: Bearer <RUNNER_TOKEN>` 保护的运维管理接口。
+每个 LiteCR Cloudflare Worker 都自带一个零外部依赖的 **Settings & Status Panel**（`https://<你的-worker-域名>/admin`），同时保留命令行接口 `/status` 与 `/reconcile`。
+
+## 内置 `/admin` 控制面板
+
+在浏览器访问 **`https://<你的-worker-域名>/admin`**，输入 `ADMIN_TOKEN`（未单独设置时默认复用 `RUNNER_TOKEN`）即可登录。
+
+### 运行时配置热生效（免重新部署）
+
+所有运行时配置直接持久化在 Hub Durable Object 的 SQLite（`kv` 表）中，保存后立即对新 Webhook、定时对账与任务派发生效，无需再跑 `wrangler deploy`：
+
+- **`CHECK`**：热切换审查结论与门禁模式（`off` / `info` / `strict` / `full`）。
+- **`REVIEW_AUTHORS`**：热调整逗号分隔的自动审查作者白名单（留空对所有人生效）。
+- **`DIAGRAMS` 与 `DIAGRAM_BRANCH`**：热开关 PR 架构图发布（`off` / `on`）与孤立分支名。
+- **`NOTIFY_WEBHOOK`**：配置或清空告警通知 Webhook（`https://`）。
+- **`PROVIDER`**：提供 `worker` / `self-hosted` / `github-actions` / `cascade` 一键预设模板与严格 JSON 校验，随时调整算力拓扑。
+- **一键恢复默认值**：清晰标识当前生效来源（DO 覆盖 / `wrangler.jsonc` 默认值），支持一键清空覆盖回退到环境变量。
+
+### 实时运维看板
+
+- **全局统计**：实时展示 `pending`、`assigned`、`done`、`failed`、`skipped` 任务计数、在线 Runner 数与正在启动的热池节点。
+- **在线 Runner 与最近任务**：查看在线 Self-Hosted / 热池节点的容量、支持能力与连接时长，以及最近 20 条任务的仓库、PR、执行器与报错摘要。
+- **一键触发 Reconcile**：无需等待 15 分钟 Cron，点击按钮立即发起一次对账与重派。
+- **高敏 Secrets 状态灯**：只读展示 `GITHUB_APP_PRIVATE_KEY`、`GITHUB_WEBHOOK_SECRET`、`RUNNER_TOKEN`、`ADMIN_TOKEN` 与模型 API Key 的“已配置 / 未配置”状态。
+
+### 安全边界
+
+- **Secrets 永不落库、永不回显**：所有私钥、Webhook 密钥与 API Key 继续只存在 Cloudflare Secrets 中，面板不写 DO 也不返回前端。
+- **严格会话防护**：登录后签发 HMAC 签名 `HttpOnly; Secure; SameSite=Strict` 会话 Cookie（12 小时过期），所有写入操作均校验 CSRF Token、同源 `Origin` 与 CSP Nonce。
+- **默认安全关闭**：未设置 `ADMIN_TOKEN` 与 `RUNNER_TOKEN`，或显式配置 `ADMIN_ENABLED=off` 时，`/admin` 路由自动关闭（返回 `404`）。
+
+## 命令行运维接口（`POST /status` 与 `POST /reconcile`）
+
+Cloudflare Worker 同时保留两个受 `Authorization: Bearer <RUNNER_TOKEN>` 保护的 JSON 接口。
 
 ## 查看 Worker 与 Runner 状态（`POST /status`）
 

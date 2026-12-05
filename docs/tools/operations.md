@@ -1,6 +1,38 @@
-# Operations & Troubleshooting
+# Worker `/admin` Panel & Operations
 
-LiteCR exposes two authenticated administrative endpoints on the Cloudflare Worker (authorized via `Authorization: Bearer <RUNNER_TOKEN>`).
+Every LiteCR Cloudflare Worker ships with a built-in, zero-dependency **Settings & Status Panel** at `https://<your-worker-domain>/admin`, alongside authenticated CLI endpoints (`/status` and `/reconcile`).
+
+## Built-in `/admin` Settings & Status Panel
+
+Open **`https://<your-worker-domain>/admin`** and sign in with your `ADMIN_TOKEN` (when unset, `/admin` falls back to `RUNNER_TOKEN`).
+
+### What You Can Manage Live (Zero Redeploys)
+
+Runtime settings are saved directly into the Hub Durable Object SQLite (`kv` table) and apply immediately to new webhooks, cron reconciliations, and runner dispatches:
+
+- **`CHECK`**: Switch review gating live (`off`, `info`, `strict`, `full`).
+- **`REVIEW_AUTHORS`**: Update the comma-separated auto-review allowlist (leave empty for everyone).
+- **`DIAGRAMS` & `DIAGRAM_BRANCH`**: Toggle orphan-branch visual PR diagrams (`off` / `on`) and branch name.
+- **`NOTIFY_WEBHOOK`**: Set or clear the Slack/Discord/Feishu failure alert webhook (`https://`).
+- **`PROVIDER`**: Switch compute topology (`worker`, `self-hosted`, `github-actions`, or `cascade`) using quick presets or validated JSON.
+- **Reset to env defaults**: Any field shows whether it is currently overridden in DO SQLite or inherited from `wrangler.jsonc`, and can be reset to env defaults with one click.
+
+### Live Operations Dashboard
+
+- **Status overview**: Real-time counts for `pending`, `assigned`, `done`, `failed`, and `skipped` tasks, plus online runner count and booting warm-pool VMs.
+- **Online runners & recent runs**: Inspect connected self-hosted / warm-pool runners (capabilities, concurrency, connection age) and the latest 20 review tasks with verdict, provider, and error details.
+- **One-click Reconcile**: Trigger an immediate sweep without waiting for the 15-minute Cron.
+- **Secret health indicators**: Displays read-only `Configured` / `Not set` badges for `GITHUB_APP_PRIVATE_KEY`, `GITHUB_WEBHOOK_SECRET`, `RUNNER_TOKEN`, `ADMIN_TOKEN`, and AI provider API keys.
+
+### Security Model
+
+- **Secrets never leave Cloudflare**: High-sensitivity credentials are never written to Durable Object SQLite and never echoed back to the browser.
+- **Hardened session cookies**: Signing in mints an HMAC-signed `HttpOnly; Secure; SameSite=Strict` session cookie (12h TTL) with per-session CSRF token verification, `Origin` checks, and strict CSP nonces.
+- **Fail-closed**: `/admin` is automatically disabled (`404`) if neither `ADMIN_TOKEN` nor `RUNNER_TOKEN` is configured, or if `ADMIN_ENABLED=off` is set.
+
+## CLI Endpoints (`POST /status` & `POST /reconcile`)
+
+LiteCR also exposes two authenticated JSON endpoints on the Cloudflare Worker (authorized via `Authorization: Bearer <RUNNER_TOKEN>`).
 
 ## Inspect Worker & Runner Status (`POST /status`)
 

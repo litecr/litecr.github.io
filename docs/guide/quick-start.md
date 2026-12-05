@@ -64,7 +64,7 @@ Open **GitHub → Settings → Developer settings → GitHub Apps → New GitHub
 | **Actions** | Read & write *(only needed if you use the `github-actions` provider)* |
 | **Subscribe to events** | **Pull request**, **Issue comment**, **Pull request review comment**, **Check run** |
 
-After creating the App, note the **App ID** and **App slug**, generate a **Private key** (`.pem`), and install it on the repositories you want reviewed. You can also generate a complete custom `wrangler.jsonc` with the [Interactive Config Generator](/tools/config-generator.md).
+After creating the App, note the **App ID** and **App slug**, generate a **Private key** (`.pem`), and install it on the repositories you want reviewed. After deploying the Worker below, you can manage all runtime settings live from the built-in **`/admin`** panel.
 
 </details>
 
@@ -72,11 +72,14 @@ After creating the App, note the **App ID** and **App slug**, generate a **Priva
 The in-Worker provider is the fastest way to verify your GitHub App wiring, but it sees only the PR diff. Next, upgrade to a **GitHub Actions Warm Pool** or **Self-Hosted / Free VM** runner so the agent can inspect full repository context, run adversarial verification, and render SVG diagrams.
 :::
 
-## 3. Verify It Works
+## 3. Open `/admin` & Verify It Works
 
-1. Open a test PR (or comment `@<your-bot-slug> review` on an existing PR).
-2. Watch the `pr-review-bot` Check Run transition from `queued` → `in_progress` → `completed`.
-3. Check Worker health anytime:
+1. Open **`https://<your-worker-domain>/admin`** in your browser and sign in with your `ADMIN_TOKEN` (defaults to `RUNNER_TOKEN`):
+   - Live-edit `CHECK`, `REVIEW_AUTHORS`, `DIAGRAMS`, `DIAGRAM_BRANCH`, `NOTIFY_WEBHOOK`, and `PROVIDER` — saved directly to Durable Object SQLite with **zero redeploys**.
+   - Inspect online runners, task counts, recent runs, and trigger **Reconcile** with one click.
+2. Open a test PR (or comment `@<your-bot-slug> review` on an existing PR).
+3. Watch the `pr-review-bot` Check Run transition from `queued` → `in_progress` → `completed`.
+4. Prefer the CLI? Check Worker health anytime:
 
 ```bash
 curl -X POST https://litecr.example.com/status \
@@ -85,6 +88,7 @@ curl -X POST https://litecr.example.com/status \
 
 ## Next Steps
 
+- Learn about live overrides, security boundaries, and troubleshooting in [Worker `/admin` Panel & Ops](/tools/operations.md).
 - Set up $0 full-checkout runners in [Free Hosting & Providers](/guide/hosting-and-providers.md).
 - Configure cross-family verification in [Models & Verifier](/guide/models-and-verifier.md).
 - Enable private-repo-safe architecture diagrams in [Visual PR Diagrams](/guide/visual-diagrams.md).

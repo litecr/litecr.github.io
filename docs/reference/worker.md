@@ -8,7 +8,8 @@ The Cloudflare Worker (`worker/`) is the durable control plane for LiteCR. It is
 |---|---|---|
 | `GITHUB_WEBHOOK_SECRET` | Yes | Shared secret used to verify `X-Hub-Signature-256` on incoming GitHub webhooks |
 | `GITHUB_APP_PRIVATE_KEY` | Yes | PEM private key of your GitHub App (never leaves the Worker) |
-| `RUNNER_TOKEN` | Yes | Long random shared secret authenticating self-hosted WebSockets, Actions claims, and `/status` / `/reconcile` |
+| `RUNNER_TOKEN` | Yes | Long random shared secret authenticating self-hosted WebSockets, Actions claims, `/status`, `/reconcile`, and default `/admin` sign-in |
+| `ADMIN_TOKEN` | No | Dedicated login token for the built-in `/admin` panel (falls back to `RUNNER_TOKEN` when unset) |
 | `ANTHROPIC_API_KEY` | If using `worker` with `anthropic:` | Anthropic API key for in-Worker reviews |
 | `OPENAI_API_KEY` | If using `worker` with `openai:` | OpenAI API key for in-Worker reviews |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | If using `worker` with `google:` | Google Gemini API key for in-Worker reviews |
@@ -22,12 +23,17 @@ Optional custom base URLs (`ANTHROPIC_BASE_URL`, `OPENAI_BASE_URL`, `GOOGLE_BASE
 |---|---|---|
 | `BOT_SLUG` | *(required)* | GitHub App slug (`@<slug> review` command, `<slug>[bot]` login) |
 | `GITHUB_APP_ID` | *(required)* | Numeric GitHub App ID |
-| `REVIEW_AUTHORS` | `""` *(everyone)* | Comma-separated GitHub logins whose PRs are auto-reviewed |
-| `PROVIDER` | `{"type":"worker"}` | JSON provider tree (see schema below) |
-| `CHECK` | `info` | Check Run & verdict mode: `off` · `info` · `strict` · `full` |
-| `DIAGRAMS` | `off` | Enable orphan-branch visual PR diagram publishing: `off` · `on` |
-| `DIAGRAM_BRANCH` | `pr-review-bot-assets` | Orphan branch storing PR SVG diagrams when `DIAGRAMS=on` |
-| `NOTIFY_WEBHOOK` | `""` | Optional webhook URL receiving `{"text": "..."}` JSON alerts for stuck or failed tasks |
+| `REVIEW_AUTHORS` | `""` *(everyone)* | Comma-separated GitHub logins whose PRs are auto-reviewed *(live-editable in `/admin`)* |
+| `PROVIDER` | `{"type":"worker"}` | JSON provider tree (see schema below) *(live-editable in `/admin`)* |
+| `CHECK` | `info` | Check Run & verdict mode: `off` · `info` · `strict` · `full` *(live-editable in `/admin`)* |
+| `DIAGRAMS` | `off` | Enable orphan-branch visual PR diagram publishing: `off` · `on` *(live-editable in `/admin`)* |
+| `DIAGRAM_BRANCH` | `pr-review-bot-assets` | Orphan branch storing PR SVG diagrams when `DIAGRAMS=on` *(live-editable in `/admin`)* |
+| `NOTIFY_WEBHOOK` | `""` | Optional webhook URL receiving `{"text": "..."}` JSON alerts for stuck or failed tasks *(live-editable in `/admin`)* |
+| `ADMIN_ENABLED` | `on` | Set to `off` to disable the built-in `/admin` panel routes completely |
+
+::: tip Live Overrides via `/admin`
+Variables marked as live-editable can be updated directly at `https://<your-worker-domain>/admin`. Overrides are persisted in the Hub Durable Object SQLite `kv` table, apply immediately with zero redeploys, and can be reset back to `wrangler.jsonc` defaults anytime. Secrets remain Cloudflare-only and are never stored in Durable Objects or echoed back.
+:::
 
 ## `PROVIDER` JSON Schema
 

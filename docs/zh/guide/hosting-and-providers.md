@@ -144,4 +144,4 @@ Google Cloud Run 免费层按 HTTP 请求唤醒并缩容到 0，原生不适合�
 }
 ```
 
-也可以直接打开 [交互式配置生成器](/zh/tools/config-generator.md) 勾选你的托管拓扑，一键复制完整 `wrangler.jsonc`。
+你也可以部署好 Worker 后，直接打开内置 **`https://<你的-worker-域名>/admin`** 控制台，使用 `PROVIDER` 预设按钮一键切换并热保存，无需手动改完 `wrangler.jsonc` 再重新部署。详见 [内置 `/admin` 控制台与运维](/zh/tools/operations.md)。

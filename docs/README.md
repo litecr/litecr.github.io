@@ -15,9 +15,6 @@ hero:
     - theme: alt
       text: Why LiteCR
       link: /guide/
-    - theme: alt
-      text: Config Generator
-      link: /tools/config-generator.html
 ---
 
 <HomeOverview lang="en" />
