@@ -4,7 +4,23 @@ Every LiteCR Cloudflare Worker ships with a built-in, zero-dependency **Settings
 
 ## Built-in `/admin` Settings & Status Panel
 
-Open **`https://<your-worker-domain>/admin`** and sign in with your `ADMIN_TOKEN` (when unset, `/admin` falls back to `RUNNER_TOKEN`).
+Open **`https://<your-worker-domain>/admin`** and sign in with **GitHub OAuth** (reusing LiteCR's own GitHub App, gated by a fail-closed `ADMIN_USERS` allowlist) or your Worker `ADMIN_TOKEN` / `RUNNER_TOKEN`.
+
+### Enabling "Sign in with GitHub"
+
+No separate OAuth App is required — reuse your existing LiteCR GitHub App:
+
+1. In your GitHub App settings (**General → Identifying and authorizing users**), add `https://<your-worker-domain>/admin/oauth/callback` as a **Callback URL** (automatically pre-filled if you created the App via `/setup`) and generate a **Client secret**.
+2. Set `GITHUB_OAUTH_CLIENT_ID` and `ADMIN_USERS` (comma-separated GitHub logins, e.g. `alice,bob`) in `worker/wrangler.jsonc`.
+3. Store the Client Secret in Cloudflare Secrets and redeploy:
+
+```bash
+cd worker
+npx wrangler secret put GITHUB_OAUTH_CLIENT_SECRET
+npx wrangler deploy
+```
+
+You can run GitHub OAuth alongside token login, or use **OAuth-only mode** (without `ADMIN_TOKEN` / `RUNNER_TOKEN` on the Worker). GitHub's user access token is used once to read `GET /user` and immediately discarded.
 
 ### What You Can Manage Live (Zero Redeploys)
 
@@ -22,13 +38,13 @@ Runtime settings are saved directly into the Hub Durable Object SQLite (`kv` tab
 - **Status overview**: Real-time counts for `pending`, `assigned`, `done`, `failed`, and `skipped` tasks, plus online runner count and booting warm-pool VMs.
 - **Online runners & recent runs**: Inspect connected self-hosted / warm-pool runners (capabilities, concurrency, connection age) and the latest 20 review tasks with verdict, provider, and error details.
 - **One-click Reconcile**: Trigger an immediate sweep without waiting for the 15-minute Cron.
-- **Secret health indicators**: Displays read-only `Configured` / `Not set` badges for `GITHUB_APP_PRIVATE_KEY`, `GITHUB_WEBHOOK_SECRET`, `RUNNER_TOKEN`, `ADMIN_TOKEN`, and AI provider API keys.
+- **Secret health indicators**: Displays read-only `Configured` / `Not set` badges for `GITHUB_APP_PRIVATE_KEY`, `GITHUB_WEBHOOK_SECRET`, `RUNNER_TOKEN`, `ADMIN_TOKEN`, `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET`, `ADMIN_USERS`, and AI provider API keys.
 
 ### Security Model
 
 - **Secrets never leave Cloudflare**: High-sensitivity credentials are never written to Durable Object SQLite and never echoed back to the browser.
-- **Hardened session cookies**: Signing in mints an HMAC-signed `HttpOnly; Secure; SameSite=Strict` session cookie (12h TTL) with per-session CSRF token verification, `Origin` checks, and strict CSP nonces.
-- **Fail-closed**: `/admin` is automatically disabled (`404`) if neither `ADMIN_TOKEN` nor `RUNNER_TOKEN` is configured, or if `ADMIN_ENABLED=off` is set.
+- **Hardened session cookies**: Signing in mints a domain-separated HMAC-signed `HttpOnly; Secure; SameSite=Lax` session cookie (12h TTL) with per-session CSRF token verification, `Origin` / `Sec-Fetch-Site` checks, and strict CSP nonces. Removing a login from `ADMIN_USERS` or rotating your Worker secret immediately invalidates affected sessions.
+- **Fail-closed**: `/admin` is automatically disabled (`404`) unless a token (`ADMIN_TOKEN` / `RUNNER_TOKEN`) or full GitHub OAuth config (`GITHUB_OAUTH_CLIENT_ID` + `GITHUB_OAUTH_CLIENT_SECRET` + non-empty `ADMIN_USERS`) is set, or if `ADMIN_ENABLED=off`. Wildcards (`*`) and `[bot]` accounts are never accepted in `ADMIN_USERS`.
 
 ## CLI Endpoints (`POST /status` & `POST /reconcile`)
 

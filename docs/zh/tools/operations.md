@@ -4,7 +4,23 @@
 
 ## 内置 `/admin` 控制面板
 
-在浏览器访问 **`https://<你的-worker-域名>/admin`**，输入 `ADMIN_TOKEN`（未单独设置时默认复用 `RUNNER_TOKEN`）即可登录。
+在浏览器访问 **`https://<你的-worker-域名>/admin`**，支持 **GitHub 账号 OAuth 登录**（直接复用 LiteCR 自己的 GitHub App，受 fail-closed `ADMIN_USERS` 白名单保护）或输入 `ADMIN_TOKEN` / `RUNNER_TOKEN` 登录。
+
+### 开启「使用 GitHub 登录」
+
+无需额外新建 OAuth App，直接复用已有的 LiteCR GitHub App：
+
+1. 在 GitHub App 设置页（**General → Identifying and authorizing users**）中，将 `https://<你的-worker-域名>/admin/oauth/callback` 填入 **Callback URL**（通过 `/setup` 一键创建的 App 会自动填好），并生成一个 **Client secret**。
+2. 在 `worker/wrangler.jsonc` 的 `vars` 中配置 `GITHUB_OAUTH_CLIENT_ID` 与允许登录的 `ADMIN_USERS`（逗号分隔的 GitHub 用户名，如 `alice,bob`）。
+3. 将 Client Secret 写入 Cloudflare Secrets 并重新部署：
+
+```bash
+cd worker
+npx wrangler secret put GITHUB_OAUTH_CLIENT_SECRET
+npx wrangler deploy
+```
+
+既可与 Token 登录并存，也可作为**纯 GitHub OAuth 模式**使用（无需配置 `ADMIN_TOKEN` / `RUNNER_TOKEN`）。GitHub 返回的用户 token 仅用于调用一次 `GET /user` 校验身份，随后立即丢弃。
 
 ### 运行时配置热生效（免重新部署）
 
@@ -22,13 +38,13 @@
 - **全局统计**：实时展示 `pending`、`assigned`、`done`、`failed`、`skipped` 任务计数、在线 Runner 数与正在启动的热池节点。
 - **在线 Runner 与最近任务**：查看在线 Self-Hosted / 热池节点的容量、支持能力与连接时长，以及最近 20 条任务的仓库、PR、执行器与报错摘要。
 - **一键触发 Reconcile**：无需等待 15 分钟 Cron，点击按钮立即发起一次对账与重派。
-- **高敏 Secrets 状态灯**：只读展示 `GITHUB_APP_PRIVATE_KEY`、`GITHUB_WEBHOOK_SECRET`、`RUNNER_TOKEN`、`ADMIN_TOKEN` 与模型 API Key 的“已配置 / 未配置”状态。
+- **高敏 Secrets 状态灯**：只读展示 `GITHUB_APP_PRIVATE_KEY`、`GITHUB_WEBHOOK_SECRET`、`RUNNER_TOKEN`、`ADMIN_TOKEN`、`GITHUB_OAUTH_CLIENT_ID`、`GITHUB_OAUTH_CLIENT_SECRET`、`ADMIN_USERS` 与模型 API Key 的“已配置 / 未配置”状态。
 
 ### 安全边界
 
 - **Secrets 永不落库、永不回显**：所有私钥、Webhook 密钥与 API Key 继续只存在 Cloudflare Secrets 中，面板不写 DO 也不返回前端。
-- **严格会话防护**：登录后签发 HMAC 签名 `HttpOnly; Secure; SameSite=Strict` 会话 Cookie（12 小时过期），所有写入操作均校验 CSRF Token、同源 `Origin` 与 CSP Nonce。
-- **默认安全关闭**：未设置 `ADMIN_TOKEN` 与 `RUNNER_TOKEN`，或显式配置 `ADMIN_ENABLED=off` 时，`/admin` 路由自动关闭（返回 `404`）。
+- **严格会话防护**：登录后签发域隔离 HMAC 签名 `HttpOnly; Secure; SameSite=Lax` 会话 Cookie（12 小时过期），所有写入操作均校验 CSRF Token、同源 `Origin` / `Sec-Fetch-Site` 与 CSP Nonce。将用户移出 `ADMIN_USERS` 或轮换密钥会立即使对应会话失效。
+- **默认安全关闭**：未配置 Token（`ADMIN_TOKEN` / `RUNNER_TOKEN`）且未完整配置 GitHub OAuth（`GITHUB_OAUTH_CLIENT_ID` + `GITHUB_OAUTH_CLIENT_SECRET` + 非空 `ADMIN_USERS`），或显式设置 `ADMIN_ENABLED=off` 时，`/admin` 自动关闭（返回 `404`）；`ADMIN_USERS` 拒绝通配符 `*` 与 `[bot]` 账号。
 
 ## 命令行运维接口（`POST /status` 与 `POST /reconcile`）
 
