@@ -94,6 +94,11 @@
   }
 }
 
+/* Replaced by direct one-click EN/中 toggle in navbar */
+.vp-navbar-translations {
+  display: none !important;
+}
+
 /* Clean documentation tables */
 .vp-doc table {
   display: table;
