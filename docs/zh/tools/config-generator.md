@@ -1,6 +1,8 @@
 # 交互式配置生成器
 
-按你的托管拓扑与模型厂商勾选选项，一键生成可直接粘贴部署的 `worker/wrangler.jsonc`、Self-Hosted Docker 启动命令以及仓库级 `.github/review-bot.yml`。
+先一键创建预填全部权限的 GitHub App，再按你的托管拓扑与模型厂商生成可直接粘贴部署的 `worker/wrangler.jsonc`、Self-Hosted Docker 启动命令以及仓库级 `.github/review-bot.yml`。
+
+<AppManifestCreator lang="zh" />
 
 <ConfigGenerator lang="zh" />
 

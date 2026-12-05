@@ -18,6 +18,29 @@ export default defineUserConfig({
     ['meta', { name: 'theme-color', content: '#0891b2' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'LiteCR' }],
+    ['meta', { property: 'og:title', content: 'LiteCR — Free-Tier, Zero-SaaS AI PR Reviewer' }],
+    [
+      'meta',
+      {
+        property: 'og:description',
+        content:
+          'Deploy your own GitHub App on Cloudflare Workers with Bring Your Own AI — zero servers, zero third-party code access.',
+      },
+    ],
+    ['meta', { property: 'og:image', content: 'https://litecr.github.io/og-card.png' }],
+    ['meta', { property: 'og:image:width', content: '1280' }],
+    ['meta', { property: 'og:image:height', content: '640' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:title', content: 'LiteCR — Free-Tier, Zero-SaaS AI PR Reviewer' }],
+    [
+      'meta',
+      {
+        name: 'twitter:description',
+        content:
+          'Deploy your own GitHub App on Cloudflare Workers with Bring Your Own AI — zero servers, zero third-party code access.',
+      },
+    ],
+    ['meta', { name: 'twitter:image', content: 'https://litecr.github.io/og-card.png' }],
   ],
 
   locales: {

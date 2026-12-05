@@ -1,6 +1,6 @@
 # Quick Start
 
-Get your own LiteCR instance running in about 10 minutes — starting completely free on Cloudflare Workers.
+Get your own LiteCR instance running in **about 1 minute** — starting completely free on Cloudflare Workers with zero third-party code access.
 
 ## Prerequisites
 
@@ -9,14 +9,53 @@ Get your own LiteCR instance running in about 10 minutes — starting completely
 - Node.js **22.18+** and Git **2.31+**
 - An API key for at least one model provider (Anthropic, OpenAI, Google Gemini — including Gemini's free tier — or any OpenAI-compatible gateway)
 
-## 1. Create a GitHub App
+## 1. Deploy the Cloudflare Worker
+
+Clone `litecr/litecr` and deploy the default Worker first so you have your live `https://<your-worker-url>` ready:
+
+```bash
+git clone https://github.com/litecr/litecr.git
+cd litecr && npm ci
+cd worker
+cp wrangler.example.jsonc wrangler.jsonc
+npx wrangler deploy
+```
+
+Note the deployed Worker URL printed by Wrangler (e.g. `https://litecr.<your-subdomain>.workers.dev`).
+
+## 2. One-Click GitHub App Setup (GitHub App Manifest)
+
+No need to click through 10 permission and webhook checkboxes manually — use your Worker's built-in **`/setup`** page (zero third-party touch) or create it directly from your browser below:
+
+<AppManifestCreator lang="en" />
+
+1. Confirm the pre-filled GitHub App on GitHub.
+2. GitHub redirects back with your **App ID**, **App Slug**, **Webhook Secret**, and **Private Key** (`.pem`).
+3. Put the printed `BOT_SLUG` and `GITHUB_APP_ID` into `worker/wrangler.jsonc`, upload the secrets (plus your AI provider key), and run `npx wrangler deploy` once more:
+
+```bash
+npx wrangler secret put GITHUB_WEBHOOK_SECRET
+npx wrangler secret put GITHUB_APP_PRIVATE_KEY < path/to/app.private-key.pem
+npx wrangler secret put RUNNER_TOKEN            # any long random string
+npx wrangler secret put ANTHROPIC_API_KEY       # or OPENAI_API_KEY / GOOGLE_GENERATIVE_AI_API_KEY
+npx wrangler deploy
+```
+
+4. Click **Install App** and install it on the repositories you want reviewed.
+
+::: tip Auto-hardening
+Your Worker's `/setup` route automatically disables itself (`404`) the moment `GITHUB_APP_PRIVATE_KEY` or `GITHUB_WEBHOOK_SECRET` is configured (or set `SETUP_ENABLED="off"` explicitly).
+:::
+
+<details>
+<summary><strong>Prefer creating the GitHub App manually?</strong> (Click to expand)</summary>
 
 Open **GitHub → Settings → Developer settings → GitHub Apps → New GitHub App**:
 
 | Setting | Value |
 |---|---|
 | **Webhook URL** | `https://<your-worker-domain>/webhook` |
-| **Webhook secret** | Generate a strong random string (save it for step 2) |
+| **Webhook secret** | Generate a strong random string |
 | **Pull requests** | Read & write |
 | **Issues** | Read & write |
 | **Contents** | Read & write *(used only by the Worker to resolve threads and publish optional diagram SVGs; runners only receive `contents: read`)* |
@@ -25,56 +64,9 @@ Open **GitHub → Settings → Developer settings → GitHub Apps → New GitHub
 | **Actions** | Read & write *(only needed if you use the `github-actions` provider)* |
 | **Subscribe to events** | **Pull request**, **Issue comment**, **Pull request review comment**, **Check run** |
 
-After creating the App:
-1. Note the **App ID** and **App slug** (from its URL, e.g. `my-litecr-bot`).
-2. Generate and download a **Private key** (`.pem`).
-3. Click **Install App** and install it on the repositories you want reviewed (plus your runner repository if using GitHub Actions).
+After creating the App, note the **App ID** and **App slug**, generate a **Private key** (`.pem`), and install it on the repositories you want reviewed. You can also generate a complete custom `wrangler.jsonc` with the [Interactive Config Generator](/tools/config-generator.md).
 
-## 2. Deploy the Cloudflare Worker
-
-Clone `litecr/litecr` and configure `worker/wrangler.jsonc`:
-
-```bash
-git clone https://github.com/litecr/litecr.git
-cd litecr
-npm ci
-cd worker
-cp wrangler.example.jsonc wrangler.jsonc
-```
-
-Edit `worker/wrangler.jsonc` with your route, `BOT_SLUG`, `GITHUB_APP_ID`, `REVIEW_AUTHORS`, and `PROVIDER`. You can generate a ready-to-paste `wrangler.jsonc` with the [Interactive Config Generator](/tools/config-generator.md).
-
-Minimal zero-server example (runs directly inside the Worker using Gemini):
-
-```jsonc
-{
-  "name": "litecr-worker",
-  "main": "src/index.ts",
-  "compatibility_date": "2026-11-01",
-  "workers_dev": false,
-  "routes": [{ "pattern": "litecr.example.com", "custom_domain": true }],
-  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub"] }],
-  "triggers": { "crons": ["*/15 * * * *"] },
-  "vars": {
-    "BOT_SLUG": "my-litecr-bot",
-    "GITHUB_APP_ID": "123456",
-    "REVIEW_AUTHORS": "your-github-login",
-    "CHECK": "full",
-    "PROVIDER": "{\"type\":\"worker\",\"model\":\"google:gemini-2.5-flash\"}"
-  }
-}
-```
-
-Deploy and set secrets:
-
-```bash
-npx wrangler deploy
-npx wrangler secret put GITHUB_WEBHOOK_SECRET
-npx wrangler secret put GITHUB_APP_PRIVATE_KEY < path/to/app.private-key.pem
-npx wrangler secret put RUNNER_TOKEN            # any long random string
-npx wrangler secret put GOOGLE_GENERATIVE_AI_API_KEY
-```
+</details>
 
 ::: tip Want full-repo checkout reviews, Verifier, and PR diagrams?
 The in-Worker provider is the fastest way to verify your GitHub App wiring, but it sees only the PR diff. Next, upgrade to a **GitHub Actions Warm Pool** or **Self-Hosted / Free VM** runner so the agent can inspect full repository context, run adversarial verification, and render SVG diagrams.

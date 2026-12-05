@@ -1,6 +1,8 @@
 # Interactive Config Generator
 
-Build a ready-to-paste `worker/wrangler.jsonc`, self-hosted Docker command, and optional `.github/review-bot.yml` tailored to your hosting topology and model providers.
+Create your pre-configured GitHub App in one click, then generate a ready-to-paste `worker/wrangler.jsonc`, self-hosted Docker command, and optional `.github/review-bot.yml`.
+
+<AppManifestCreator lang="en" />
 
 <ConfigGenerator lang="en" />
 
