@@ -28,19 +28,19 @@ const copy = computed(() =>
           '控制面与执行面解耦：Cloudflare Worker 负责验签、记账、对账与最小权限签发；执行面可在免费层自由组合或级联兜底。',
         archLinkText: '阅读完整架构与安全设计 →',
         archLinkHref: '/zh/guide/architecture.html',
-        stepsTitle: '三步开始使用',
+        stepsTitle: '两种零域名上手方式',
         steps: [
           {
             num: '01',
-            title: '创建你的 GitHub App',
-            desc: '配置最小权限与 4 个事件，将其安装到需要自动审查的仓库。',
-            link: '/zh/guide/quick-start.html#_1-创建-github-app',
+            title: '30 秒纯 GitHub Action（零域名）',
+            desc: '复制 15 行 workflow YAML + 1 个模型 API Key，无需 Cloudflare 与 GitHub App 即可体验完整引擎。',
+            link: '/zh/guide/quick-start.html#方案-a-30-秒纯-github-action-零域名、零-cloudflare、零-github-app',
           },
           {
             num: '02',
-            title: '部署 Cloudflare Worker',
-            desc: '免费层跑起控制面、SQLite Durable Object 与内置 /admin 控制台，私钥永不离开边缘节点。',
-            link: '/zh/guide/quick-start.html',
+            title: '一键部署 Cloudflare Worker',
+            desc: '点按钮免费部署到 *.workers.dev（无需买域名），打开 /setup 一键生成 GitHub App。',
+            link: '/zh/guide/quick-start.html#方案-b-cloudflare-worker-一键部署-内置-admin-控制台',
           },
           {
             num: '03',
@@ -73,19 +73,19 @@ const copy = computed(() =>
           'Control plane and compute plane are cleanly separated: Cloudflare Workers hold the ledger, reconciliation, and short-lived token minting, while compute scales across free tiers.',
         archLinkText: 'Read Architecture & Security →',
         archLinkHref: '/guide/architecture.html',
-        stepsTitle: 'Up and Running in 3 Steps',
+        stepsTitle: 'Zero-Domain Ways to Start',
         steps: [
           {
             num: '01',
-            title: 'Create a GitHub App',
-            desc: 'Grant least-privilege permissions and install it on the repositories you want reviewed.',
-            link: '/guide/quick-start.html#_1-create-a-github-app',
+            title: '30-Second GitHub Action',
+            desc: 'Copy 15 lines of workflow YAML + 1 model API key — zero domain, zero Cloudflare, zero GitHub App.',
+            link: '/guide/quick-start.html#option-a-30-second-standalone-github-action-zero-domain-zero-cloudflare',
           },
           {
             num: '02',
-            title: 'Deploy the Cloudflare Worker',
-            desc: 'Run the durable control plane, SQLite DO, and built-in /admin panel on Workers free tier.',
-            link: '/guide/quick-start.html',
+            title: 'One-Click Cloudflare Worker',
+            desc: 'Deploy to free *.workers.dev (no custom domain needed) and run /setup to create your GitHub App in one click.',
+            link: '/guide/quick-start.html#option-b-cloudflare-worker-one-click-deploy-admin-panel',
           },
           {
             num: '03',

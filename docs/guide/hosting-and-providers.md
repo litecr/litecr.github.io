@@ -2,13 +2,14 @@
 
 LiteCR is built so that **you only pay for LLM tokens** (or use free-tier APIs) while keeping hosting cost at **$0** — and **shrinking your attack surface at the same time**. Running serverless on your own Cloudflare account and ephemeral GitHub Actions VMs means zero third-party SaaS middlemen, zero long-lived public servers to patch, and zero open inbound ports.
 
-The Cloudflare Worker control plane runs comfortably within Cloudflare's Free plan (Workers + SQLite Durable Objects + Cron Triggers). For executing reviews, pick any of the four composable providers below — or combine them with `cascade`.
+The Cloudflare Worker control plane runs comfortably within Cloudflare's Free plan (Workers + SQLite Durable Objects + Cron Triggers) on a free **`*.workers.dev`** URL — **no custom domain required**. Or skip Cloudflare altogether and run LiteCR as a **Standalone GitHub Action**. For Worker-managed reviews, pick any of the four composable providers below — or combine them with `cascade`.
 
 ## Hosting Options at a Glance
 
-| Provider | Best For | Infra Cost | Full Repo Checkout | Verifier & Diagrams |
+| Mode / Provider | Best For | Infra Cost | Full Repo Checkout | Verifier & Diagrams |
 |---|---|---|---|---|
-| **In-Worker (`worker`)** | Zero-infra setup, instant fallback | $0 (CF Workers Free) | Diff only | No |
+| **Standalone GitHub Action** | Zero-domain / zero-Cloudflare 30s start | $0 (GitHub Actions free tier) | Yes | Yes |
+| **In-Worker (`worker`)** | Minimal Worker setup, instant fallback | $0 (CF Workers Free, `*.workers.dev`) | Diff only | No |
 | **GitHub Actions Warm Pool** | Public OSS repos & bursty PRs | $0 (unlimited public minutes; 2,000 free private min/mo) | Yes | Yes |
 | **Self-Hosted / Free VM** | Private repos, local proxies, lowest latency | $0 (existing devbox or GCE `e2-micro` Always Free) | Yes | Yes |
 | **Cascade (`cascade`)** | Production reliability across free tiers | $0 | Automatic failover | Where supported |

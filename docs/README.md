@@ -4,7 +4,7 @@ title: Home
 hero:
   name: LiteCR
   text: Free-Tier, Zero-SaaS AI PR Reviewer
-  tagline: Deploy your own GitHub App on Cloudflare Workers with Bring Your Own AI — zero servers, zero third-party code access.
+  tagline: Start in 30 seconds as a standalone GitHub Action (zero domain, zero Cloudflare) — or one-click deploy the Cloudflare Worker control plane with Bring Your Own AI.
   image:
     src: /logo.svg
     alt: LiteCR

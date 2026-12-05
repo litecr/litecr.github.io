@@ -1,12 +1,13 @@
 # 免费托管与执行器
 
-LiteCR 的控制面常驻在 **Cloudflare Workers 免费层**（每天 10 万次请求 + SQLite Durable Objects 免费额度）。执行面通过 `PROVIDER` JSON 路由树自由组合，绝大多数个人与小团队都能做到 **0 美元基础设施费用**——同时获得**免托管带来的天然安全优势**：代码不经过任何第三方 SaaS，没有暴露在公网的常驻服务器需要打补丁或维护防火墙，GitHub Actions 临时 VM 用完即销毁，连 `self-hosted` 容器也仅发起出站 WebSocket 无需开放入站端口。
+LiteCR 既支持**零域名、零 Cloudflare 的纯 GitHub Action 模式**（30 秒开跑，详见 [快速开始](/zh/guide/quick-start.md)），也支持将完整控制面部署在 **Cloudflare Workers 免费层**（自带免费 `*.workers.dev` 地址，无需购买域名，含每天 10 万次请求 + SQLite Durable Objects 免费额度）。执行面通过 `PROVIDER` JSON 路由树自由组合，绝大多数个人与小团队都能做到 **0 美元基础设施费用**——同时获得**免托管带来的天然安全优势**：代码不经过任何第三方 SaaS，没有暴露在公网的常驻服务器需要打补丁或维护防火墙，GitHub Actions 临时 VM 用完即销毁，连 `self-hosted` 容器也仅发起出站 WebSocket 无需开放入站端口。
 
-## 四种执行器对比
+## 执行模式与执行器对比
 
-| 执行器 | 适用场景 | 检出完整代码 | 费用参考 |
+| 模式 / 执行器 | 适用场景 | 检出完整代码 | 费用参考 |
 |---|---|---|---|
-| `worker` | 极简上手或末级兜底 | 否（直接读 diff） | Cloudflare 免费层 |
+| 纯 GitHub Action（`uses: litecr/litecr@main`） | 零域名、零 Cloudflare、30 秒极速体验 | 是（只读浅克隆） | GitHub Actions 免费额度 |
+| `worker` | 极简 Worker 上手或末级兜底 | 否（直接读 diff） | Cloudflare 免费层（自带 `*.workers.dev`） |
 | `github-actions`（热池 / 单次） | 公开仓 & 按需弹性扩容 | 是（只读浅克隆） | **公开仓无限免费**；私有仓用月度免费分钟数 |
 | `self-hosted` | 开发机 / 家庭服务器 / GCE 免费容器 | 是（只读浅克隆 + mirror 缓存） | **闲置机或 GCE `e2-micro` Always Free 为 0 元** |
 | `cascade` | 公开/私有分流 + 故障自动切换 | 取决于子执行器 | 自由叠加 |
