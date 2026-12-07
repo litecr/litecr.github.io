@@ -1,19 +1,19 @@
 # 快速开始
 
-按需选择最适合你的接入方式——**两种方案都无需购买域名**。
+按需选择最适合你的接入方式：
 
-| | 方案 A：纯 GitHub Action（零域名零 Cloudflare） | 方案 B：Cloudflare Worker 完整控制面 |
+| | 方案 A：纯 GitHub Action | 方案 B：Cloudflare Worker 完整控制面 |
 |---|---|---|
-| **域名 / 外部账号** | **不需要** — 仅需 GitHub + 1 个模型 API Key | **无需自备域名**（自带免费 `*.workers.dev`） |
 | **上手耗时** | **约 30 秒**（复制 1 个 workflow YAML） | **约 3 分钟**（一键 Deploy + `/setup` 创建 App） |
+| **前置条件** | GitHub 仓库 + 1 个模型 API Key | Cloudflare 免费账号 + GitHub App |
 | **全仓检索 / Verifier / 架构图** | ✅ 内置（运行在 GitHub Actions） | ✅ 通过 Actions 热池或 Self-Hosted 容器运行 |
-| **适合场景** | 极速体验或单仓库使用 | 多仓库管理、自定义 Bot 身份、`/admin` 面板、私有仓自建 Runner |
+| **适合场景** | 极速体验或单仓库使用 | 多仓库管理、自定义 Bot 身份、`/admin` 面板与 PR 统计、私有仓自建 Runner |
 
 ---
 
-## 方案 A：30 秒纯 GitHub Action（零域名、零 Cloudflare、零 GitHub App）
+## 方案 A：纯 GitHub Action
 
-无需注册 Cloudflare、无需创建 GitHub App，也不用买域名。只需在仓库中新建 `.github/workflows/litecr.yml`，并在 **Settings → Secrets and variables → Actions** 添加一个模型 API Key（`ANTHROPIC_API_KEY`、`OPENAI_API_KEY`、`GOOGLE_GENERATIVE_AI_API_KEY` 或 `MODEL_API_KEY`）：
+只需在仓库中新建 `.github/workflows/litecr.yml`，并在 **Settings → Secrets and variables → Actions** 添加一个模型 API Key（`ANTHROPIC_API_KEY`、`OPENAI_API_KEY`、`GOOGLE_GENERATIVE_AI_API_KEY` 或 `MODEL_API_KEY`）：
 
 ```yaml
 name: LiteCR Review
@@ -57,11 +57,7 @@ jobs:
 
 ## 方案 B：Cloudflare Worker（一键部署 + 内置 `/admin` 控制台）
 
-适合多仓库统一管理、自定义 GitHub App 身份、15 分钟自动对账、内置 **`/admin`** 可视化热配置，或接自家 `self-hosted` 容器零分钟数审查私有仓。
-
-::: tip 无需自备域名
-每个 Cloudflare 免费账号都会分配免费的 **`https://<worker>.<你的子域>.workers.dev`** 地址，GitHub Webhook、`/setup` 和 `/admin` 均可直接使用。只有在你想自定义品牌域名，或需要从屏蔽了 `workers.dev` 的网络环境直连 `/admin` / Runner WebSocket 时，才需要绑定自己的域名。
-:::
+适合多仓库统一管理、自定义 GitHub App 身份、15 分钟自动对账、内置 **`/admin`** 可视化热配置与 PR 统计报表，或接自家 `self-hosted` 容器零分钟数审查私有仓。
 
 ### 第 1 步：一键部署 Cloudflare Worker
 

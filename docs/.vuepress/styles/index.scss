@@ -59,14 +59,66 @@
   --litecr-no: #64748b;
 }
 
-/* Home content container width alignment */
-.VPHomeHero {
+/* Home hero layout: text left, PR Analytics dashboard preview right */
+.vp-home-hero.vp-hero.has-image {
   padding-bottom: 24px !important;
 }
 
-@media (min-width: 960px) {
-  .VPHomeHero {
-    padding-bottom: 32px !important;
+.vp-home-hero.vp-hero.has-image .container {
+  align-items: center;
+  gap: 2rem;
+}
+
+.vp-home-hero.vp-hero.has-image .main {
+  order: 1;
+}
+
+.vp-home-hero.vp-hero.has-image .image {
+  order: 2;
+  margin: 0.25rem 0 0;
+  width: 100%;
+}
+
+.vp-home-hero.vp-hero.has-image .image-container {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  transform: none;
+}
+
+.vp-home-hero.vp-hero.has-image .image-bg {
+  width: 82%;
+  height: 82%;
+  opacity: 0.85;
+}
+
+@media (min-width: 60rem) {
+  .vp-home-hero.vp-hero.has-image {
+    padding-bottom: 36px !important;
+  }
+
+  .vp-home-hero.vp-hero.has-image .container {
+    gap: 2.5rem;
+  }
+
+  .vp-home-hero.vp-hero.has-image .main {
+    width: 46%;
+    max-width: 31rem;
+    flex: 0 1 46%;
+  }
+
+  .vp-home-hero.vp-hero.has-image .image {
+    width: 54%;
+    flex: 1 1 54%;
+    margin: 0;
+    min-height: auto;
+  }
+
+  .vp-home-hero.vp-hero.has-image .image-container {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    transform: none;
   }
 }
 

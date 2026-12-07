@@ -28,27 +28,24 @@ const copy = computed(() =>
           '控制面与执行面解耦：Cloudflare Worker 负责验签、记账、对账与最小权限签发；执行面可在免费层自由组合或级联兜底。',
         archLinkText: '阅读完整架构与安全设计 →',
         archLinkHref: '/zh/guide/architecture.html',
-        stepsTitle: '两种零域名上手方式',
-        steps: [
-          {
-            num: '01',
-            title: '30 秒纯 GitHub Action（零域名）',
-            desc: '复制 15 行 workflow YAML + 1 个模型 API Key，无需 Cloudflare 与 GitHub App 即可体验完整引擎。',
-            link: '/zh/guide/quick-start.html#方案-a-30-秒纯-github-action-零域名、零-cloudflare、零-github-app',
-          },
-          {
-            num: '02',
-            title: '一键部署 Cloudflare Worker',
-            desc: '点按钮免费部署到 *.workers.dev（无需买域名），打开 /setup 一键生成 GitHub App。',
-            link: '/zh/guide/quick-start.html#方案-b-cloudflare-worker-一键部署-内置-admin-控制台',
-          },
-          {
-            num: '03',
-            title: '在 /admin 可视化调配执行层',
-            desc: '零重部署热切 Worker 直审、GitHub Actions 热池、免费容器或 Cascade 组合，并实时查看任务状态。',
-            link: '/zh/tools/operations.html',
-          },
-        ],
+        deployTitle: '三步开始使用',
+        deploySub:
+          '先一键部署你自己的 Cloudflare Worker 控制面，再用下方 GitHub App Manifest 工具一键建好 App，最后在 /admin 调整策略与查看 PR 统计报表。',
+        step1Title: '一键部署 Cloudflare Worker',
+        step1Desc:
+          '在你的 Cloudflare 免费账号中部署控制面、SQLite Durable Object 账本与内置 /admin 控制台，私钥与代码不经任何第三方。',
+        step1CliText: '或使用 Wrangler CLI 部署 →',
+        step1CliHref: '/zh/guide/quick-start.html#第-1-步-一键部署-cloudflare-worker',
+        step2Title: '一键创建你的 GitHub App',
+        step2Desc:
+          '自动预填最小权限与 4 个 Webhook 事件，支持通过你的 Worker /setup 或浏览器直连 GitHub 生成。',
+        step3Title: '在 /admin 可视化调配与分析',
+        step3Desc:
+          '通过 GitHub OAuth 登录内置 /admin，零重部署热切 Worker 直审、GitHub Actions 热池、自托管 Runner 或 Cascade，并实时查看 PR 质量统计与趋势。',
+        step3LinkText: '查看 /admin 控制台与运维指南 →',
+        step3LinkHref: '/zh/tools/operations.html',
+        step3ActionNote: '只想先在单个仓库快速试用？也可以复制 15 行 GitHub Action workflow 直接开跑 →',
+        step3ActionHref: '/zh/guide/quick-start.html',
         ctaPrimary: { text: '阅读完整指南', href: '/zh/guide/' },
         ctaSecondary: { text: '内置 /admin 控制台与运维', href: '/zh/tools/operations.html' },
         credits:
@@ -73,27 +70,24 @@ const copy = computed(() =>
           'Control plane and compute plane are cleanly separated: Cloudflare Workers hold the ledger, reconciliation, and short-lived token minting, while compute scales across free tiers.',
         archLinkText: 'Read Architecture & Security →',
         archLinkHref: '/guide/architecture.html',
-        stepsTitle: 'Zero-Domain Ways to Start',
-        steps: [
-          {
-            num: '01',
-            title: '30-Second GitHub Action',
-            desc: 'Copy 15 lines of workflow YAML + 1 model API key — zero domain, zero Cloudflare, zero GitHub App.',
-            link: '/guide/quick-start.html#option-a-30-second-standalone-github-action-zero-domain-zero-cloudflare',
-          },
-          {
-            num: '02',
-            title: 'One-Click Cloudflare Worker',
-            desc: 'Deploy to free *.workers.dev (no custom domain needed) and run /setup to create your GitHub App in one click.',
-            link: '/guide/quick-start.html#option-b-cloudflare-worker-one-click-deploy-admin-panel',
-          },
-          {
-            num: '03',
-            title: 'Configure Live via /admin',
-            desc: 'Tune checks, authors, diagrams, and compute providers (Worker, Actions Warm Pool, or self-hosted) live with zero redeploys.',
-            link: '/tools/operations.html',
-          },
-        ],
+        deployTitle: 'Up and Running in 3 Steps',
+        deploySub:
+          'Deploy your own Cloudflare Worker control plane in one click, create a pre-configured GitHub App right below, and manage providers & PR analytics live from /admin.',
+        step1Title: 'Deploy to Cloudflare Workers',
+        step1Desc:
+          'Launch the durable control plane, SQLite DO ledger, and built-in /admin panel on Cloudflare Workers Free tier — private keys never leave your edge worker.',
+        step1CliText: 'Or deploy via Wrangler CLI →',
+        step1CliHref: '/guide/quick-start.html#_1-deploy-the-cloudflare-worker',
+        step2Title: 'Create Your GitHub App',
+        step2Desc:
+          'Pre-fills least-privilege permissions and all 4 webhook events via your Worker /setup page or direct GitHub App Manifest flow.',
+        step3Title: 'Configure Live & Track PR Analytics in /admin',
+        step3Desc:
+          'Sign in with GitHub OAuth to switch between Worker, GitHub Actions Warm Pool, Self-Hosted runners, or Cascade with zero redeploys — and monitor PR complexity, rounds, and quality grades.',
+        step3LinkText: 'Explore /admin Panel & Ops →',
+        step3LinkHref: '/tools/operations.html',
+        step3ActionNote: 'Just want to try on a single repository? You can also drop in our standalone GitHub Action workflow →',
+        step3ActionHref: '/guide/quick-start.html',
         ctaPrimary: { text: 'Read the Guide', href: '/guide/' },
         ctaSecondary: { text: 'Worker /admin Panel & Ops', href: '/tools/operations.html' },
         credits:
@@ -105,6 +99,62 @@ const copy = computed(() =>
 <template>
   <div class="litecr-home-sections">
     <PRShowcase :lang="props.lang" />
+
+    <!-- Quick Deploy: Deploy to Cloudflare + Create GitHub App right on homepage -->
+    <section id="deploy" class="lcr-section lcr-deploy-section">
+      <h2>{{ copy.deployTitle }}</h2>
+      <p class="lcr-lead">{{ copy.deploySub }}</p>
+
+      <div class="lcr-deploy-stack">
+        <!-- Step 01: Deploy to Cloudflare -->
+        <div class="lcr-deploy-card">
+          <div class="lcr-deploy-info">
+            <span class="lcr-step-num">01</span>
+            <h3>{{ copy.step1Title }}</h3>
+            <p>{{ copy.step1Desc }}</p>
+          </div>
+          <div class="lcr-deploy-action">
+            <a
+              href="https://deploy.workers.cloudflare.com/?url=https://github.com/litecr/litecr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="lcr-cf-btn"
+            >
+              <img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare" />
+            </a>
+            <a :href="copy.step1CliHref" class="lcr-inline-link">{{ copy.step1CliText }}</a>
+          </div>
+        </div>
+
+        <!-- Step 02: Create GitHub App (inline AppManifestCreator) -->
+        <div class="lcr-deploy-block">
+          <div class="lcr-block-head">
+            <span class="lcr-step-num">02</span>
+            <div>
+              <h3>{{ copy.step2Title }}</h3>
+              <p>{{ copy.step2Desc }}</p>
+            </div>
+          </div>
+          <AppManifestCreator :lang="props.lang" class="lcr-home-manifest" />
+        </div>
+
+        <!-- Step 03: /admin -->
+        <div class="lcr-deploy-card lcr-deploy-card-compact">
+          <div class="lcr-deploy-info">
+            <span class="lcr-step-num">03</span>
+            <h3>{{ copy.step3Title }}</h3>
+            <p>{{ copy.step3Desc }}</p>
+          </div>
+          <div class="lcr-deploy-action">
+            <a :href="copy.step3LinkHref" class="lcr-btn lcr-btn-secondary">{{ copy.step3LinkText }}</a>
+          </div>
+        </div>
+
+        <p class="lcr-alt-note">
+          <a :href="copy.step3ActionHref">{{ copy.step3ActionNote }}</a>
+        </p>
+      </div>
+    </section>
 
     <!-- Why LiteCR comparison -->
     <section class="lcr-section">
@@ -186,18 +236,6 @@ const copy = computed(() =>
         <div class="lcr-arch-footer">
           <a :href="copy.archLinkHref">{{ copy.archLinkText }}</a>
         </div>
-      </div>
-    </section>
-
-    <!-- 3 Steps -->
-    <section class="lcr-section">
-      <h2>{{ copy.stepsTitle }}</h2>
-      <div class="lcr-steps">
-        <a v-for="step in copy.steps" :key="step.num" :href="step.link" class="lcr-step-card">
-          <span class="lcr-step-num">{{ step.num }}</span>
-          <h3>{{ step.title }}</h3>
-          <p>{{ step.desc }}</p>
-        </a>
       </div>
 
       <div class="lcr-bottom-cta">
@@ -346,27 +384,111 @@ const copy = computed(() =>
   font-weight: 500;
 }
 
-.lcr-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
-  margin-top: 1.2rem;
+.lcr-deploy-section {
+  scroll-margin-top: 72px;
 }
 
-.lcr-step-card {
-  display: block;
-  text-decoration: none !important;
+.lcr-deploy-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-top: 1.1rem;
+}
+
+.lcr-deploy-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
   background: var(--litecr-surface);
   border: 1px solid var(--litecr-border);
-  border-radius: 12px;
-  padding: 1.2rem 1.3rem;
-  color: inherit;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
 }
 
-.lcr-step-card:hover {
-  border-color: var(--vp-c-accent);
-  transform: translateY(-2px);
+.lcr-deploy-info {
+  flex: 1 1 320px;
+}
+
+.lcr-deploy-info h3,
+.lcr-block-head h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.08rem;
+  color: var(--litecr-ink);
+}
+
+.lcr-deploy-info p,
+.lcr-block-head p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--litecr-muted);
+}
+
+.lcr-deploy-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.lcr-cf-btn {
+  display: inline-flex;
+  line-height: 0;
+  border-radius: 8px;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.lcr-cf-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.lcr-cf-btn img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.lcr-inline-link {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.lcr-deploy-block {
+  background: var(--litecr-surface);
+  border: 1px solid var(--litecr-border);
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+}
+
+.lcr-block-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.95rem;
+}
+
+.lcr-block-head .lcr-step-num {
+  margin-bottom: 0;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.lcr-home-manifest {
+  margin: 0 !important;
+}
+
+.lcr-alt-note {
+  margin: 0.1rem 0 0;
+  font-size: 0.88rem;
+  color: var(--litecr-muted);
+}
+
+.lcr-alt-note a {
+  font-weight: 500;
 }
 
 .lcr-step-num {
@@ -378,20 +500,7 @@ const copy = computed(() =>
   background: var(--vp-c-accent-soft);
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
-  margin-bottom: 0.6rem;
-}
-
-.lcr-step-card h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.02rem;
-  color: var(--vp-c-text, inherit);
-}
-
-.lcr-step-card p {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--litecr-muted);
+  margin-bottom: 0.55rem;
 }
 
 .lcr-bottom-cta {
@@ -439,8 +548,12 @@ const copy = computed(() =>
 }
 
 @media (max-width: 780px) {
-  .lcr-steps {
-    grid-template-columns: 1fr;
+  .lcr-deploy-card {
+    padding: 1.05rem 1.1rem;
+  }
+
+  .lcr-deploy-block {
+    padding: 1.05rem 1.1rem;
   }
 }
 </style>

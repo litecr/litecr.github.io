@@ -1,19 +1,19 @@
 # Quick Start
 
-Pick the path that fits your workflow — **neither option requires buying a domain**.
+Pick the deployment path that fits your workflow:
 
 | | Option A: Standalone GitHub Action | Option B: Cloudflare Worker (Full Control Plane) |
 |---|---|---|
-| **Domain / External Account** | **None** — GitHub + 1 model API key only | **No custom domain required** (free `*.workers.dev` included) |
 | **Setup Time** | **~30 seconds** (copy 1 workflow YAML) | **~3 minutes** (1-click Deploy + `/setup` App Manifest) |
+| **Prerequisites** | GitHub repository + 1 model API key | Cloudflare account (Free tier) + GitHub App |
 | **Full-Repo Tools, Verifier, Diagrams** | ✅ Built-in on GitHub Actions | ✅ Via Actions Warm Pool or Self-Hosted Runner |
-| **Best For** | Trying LiteCR fast or single-repo setups | Multi-repo orgs, custom GitHub App name, `/admin` panel, self-hosted runners |
+| **Best For** | Trying LiteCR fast or single-repo setups | Multi-repo orgs, custom GitHub App name, `/admin` panel & analytics, self-hosted runners |
 
 ---
 
-## Option A: 30-Second Standalone GitHub Action (Zero Domain, Zero Cloudflare)
+## Option A: Standalone GitHub Action
 
-No Cloudflare account, no GitHub App, and no domain needed. Drop `.github/workflows/litecr.yml` into your repository and add one model API key under **Settings → Secrets and variables → Actions** (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, or `MODEL_API_KEY`):
+Drop `.github/workflows/litecr.yml` into your repository and add one model API key under **Settings → Secrets and variables → Actions** (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, or `MODEL_API_KEY`):
 
 ```yaml
 name: LiteCR Review
@@ -57,11 +57,7 @@ jobs:
 
 ## Option B: Cloudflare Worker (One-Click Deploy + `/admin` Panel)
 
-Want a dedicated GitHub App identity, multi-repo Durable Object scheduling, 15-minute reconciliation, a built-in **`/admin`** panel, or zero-minute private-repo reviews via a self-hosted runner?
-
-::: tip No Custom Domain Needed
-Every Cloudflare free account includes a free **`https://<worker>.<subdomain>.workers.dev`** URL that works out of the box for GitHub webhooks, `/setup`, and `/admin`. You only need a custom domain if you want branded URLs or direct `/admin` / runner WebSocket access from regions where `workers.dev` is restricted.
-:::
+Want a dedicated GitHub App identity, multi-repo Durable Object scheduling, 15-minute reconciliation, a built-in **`/admin`** panel with PR analytics, or zero-minute private-repo reviews via a self-hosted runner?
 
 ### 1. Deploy the Cloudflare Worker
 

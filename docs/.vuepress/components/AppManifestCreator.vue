@@ -322,8 +322,8 @@ async function copyVal(key: string, val: string) {
       <p class="am-desc">
         {{
           isZh
-            ? '零第三方经手：先运行一次 npx wrangler deploy，然后打开你自己 Worker 的 /setup 页面。私钥和 Webhook Secret 全程只经过你自己的 Cloudflare Worker，且配置完成后 /setup 会自动 404 关闭。'
-            : 'Zero third-party touch: run npx wrangler deploy once, then open /setup on your own Worker. Credentials flow strictly between GitHub and your own Worker, and /setup auto-disables (404) as soon as secrets are set.'
+            ? '零第三方经手：完成上方 Cloudflare Worker 部署（一键或 Wrangler CLI）后，打开你自己 Worker 的 /setup 页面。私钥和 Webhook Secret 全程只经过你自己的 Cloudflare Worker，且配置完成后 /setup 会自动 404 关闭。'
+            : 'Zero third-party touch: once your Cloudflare Worker is deployed (1-click above or Wrangler CLI), open /setup on your own Worker. Credentials flow strictly between GitHub and your own Worker, and /setup auto-disables (404) as soon as secrets are set.'
         }}
       </p>
       <div class="am-inline-form">
