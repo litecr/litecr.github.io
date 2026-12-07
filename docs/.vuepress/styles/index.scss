@@ -5,15 +5,6 @@
   --vp-c-brand-3: #06b6d4;
   --vp-c-brand-soft: rgba(8, 145, 178, 0.12);
 
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(120deg, #0891b2 20%, #10b981 90%);
-  --vp-home-hero-image-background-image: linear-gradient(
-    -45deg,
-    rgba(8, 145, 178, 0.28) 50%,
-    rgba(16, 185, 129, 0.24) 50%
-  );
-  --vp-home-hero-image-filter: blur(56px);
-
   --vp-c-accent: #0891b2;
   --vp-c-accent-hover: #0e7490;
   --vp-c-accent-bg: #0891b2;
@@ -22,134 +13,63 @@
 
   --litecr-surface: #f8fafc;
   --litecr-surface-alt: #ffffff;
-  --litecr-border: #e2e8f0;
+  --litecr-border: rgba(15, 23, 42, 0.1);
   --litecr-ink: #0f172a;
-  --litecr-muted: #475569;
+  --litecr-muted: #526074;
   --litecr-good: #059669;
   --litecr-warn: #d97706;
   --litecr-no: #94a3b8;
 }
 
 [data-theme='dark'] {
+  /* CodeRabbit-inspired deep obsidian surface with crisp hairline borders */
+  --vp-c-bg: #0d0c10;
+  --vp-c-bg-alt: #121117;
+  --vp-c-bg-elv: #16151c;
+  --vp-c-bg-soft: #17161e;
+  --vp-c-border: rgba(255, 255, 255, 0.09);
+  --vp-c-divider: rgba(255, 255, 255, 0.08);
+  --vp-c-gutter: rgba(255, 255, 255, 0.06);
+
   --vp-c-brand-1: #22d3ee;
   --vp-c-brand-2: #06b6d4;
   --vp-c-brand-3: #0891b2;
   --vp-c-brand-soft: rgba(34, 211, 238, 0.14);
 
-  --vp-home-hero-name-background: linear-gradient(120deg, #22d3ee 20%, #34d399 90%);
-  --vp-home-hero-image-background-image: linear-gradient(
-    -45deg,
-    rgba(34, 211, 238, 0.25) 50%,
-    rgba(52, 211, 153, 0.22) 50%
-  );
-
   --vp-c-accent: #22d3ee;
   --vp-c-accent-hover: #67e8f9;
   --vp-c-accent-bg: #0891b2;
   --vp-c-accent-text: #ffffff;
-  --vp-c-accent-soft: rgba(34, 211, 238, 0.14);
+  --vp-c-accent-soft: rgba(34, 211, 238, 0.12);
 
-  --litecr-surface: #1e2128;
-  --litecr-surface-alt: #16181d;
-  --litecr-border: #2e3440;
-  --litecr-ink: #f1f5f9;
-  --litecr-muted: #94a3b8;
+  --litecr-surface: #131218;
+  --litecr-surface-alt: #18171f;
+  --litecr-border: rgba(255, 255, 255, 0.09);
+  --litecr-ink: #f4f4f6;
+  --litecr-muted: #9a98a6;
   --litecr-good: #34d399;
   --litecr-warn: #fbbf24;
   --litecr-no: #64748b;
 }
 
-/* Home hero layout: text left, 5-tab interactive showcase right */
-.vp-home-hero.vp-hero.has-image {
-  padding-bottom: 24px !important;
+/* Hide default theme hero on home since Layout.vue renders custom HomeHero */
+.vp-home > .vp-home-hero {
+  display: none !important;
 }
 
-.vp-home-hero.vp-hero.has-image .container {
-  max-width: 1152px;
-  align-items: center;
-  gap: 1.75rem;
-}
-
-.vp-home-hero.vp-hero.has-image .main {
-  order: 1;
-}
-
-.vp-home-hero.vp-hero.has-image .image {
-  order: 2;
-  margin: 0.25rem 0 0;
-  width: 100%;
-}
-
-.vp-home-hero.vp-hero.has-image .image-container {
-  width: 100%;
-  max-width: 700px;
-  height: auto;
-  transform: none;
-}
-
-.vp-home-hero.vp-hero.has-image .image-bg {
-  width: 82%;
-  height: 82%;
-  opacity: 0.85;
-}
-
-@media (min-width: 60rem) {
-  .vp-home-hero.vp-hero.has-image {
-    padding-bottom: 36px !important;
-  }
-
-  .vp-home-hero.vp-hero.has-image .container {
-    gap: 2.25rem;
-  }
-
-  .vp-home-hero.vp-hero.has-image .main {
-    width: 39%;
-    max-width: 27rem;
-    flex: 0 1 39%;
-  }
-
-  .vp-home-hero.vp-hero.has-image .text {
-    font-size: clamp(2rem, 3vw, 2.7rem);
-    line-height: 1.22;
-  }
-
-  .vp-home-hero.vp-hero.has-image .image {
-    width: 61%;
-    flex: 1 1 61%;
-    margin: 0;
-    min-height: auto;
-  }
-
-  .vp-home-hero.vp-hero.has-image .image-container {
-    width: 100%;
-    max-width: none;
-    height: auto;
-    transform: none;
-  }
-}
-
+/* Home content width matches the 1240px hero accordion grid */
+.vp-home .vp-doc,
 .VPHome .vp-doc {
-  max-width: 1152px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 24px 48px;
+  padding: 0 1.5rem 3rem;
 }
 
+.vp-home .vp-doc h2,
 .VPHome .vp-doc h2 {
   border-top: none;
   padding-top: 0;
   margin-top: 0;
-}
-
-@media (min-width: 640px) {
-  .VPHome .vp-doc {
-    padding: 0 48px 64px;
-  }
-}
-
-@media (min-width: 960px) {
-  .VPHome .vp-doc {
-    padding: 0 64px 72px;
-  }
 }
 
 /* Replaced by direct one-click EN/中 toggle in navbar */

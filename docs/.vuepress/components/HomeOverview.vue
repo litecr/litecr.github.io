@@ -10,6 +10,12 @@ const isZh = computed(() => props.lang === 'zh');
 const copy = computed(() =>
   isZh.value
     ? {
+        highlights: [
+          { metric: '$0', label: '免费起步部署', sub: 'CF Workers Free + Actions 热池' },
+          { metric: 'BYOA', label: '自带任意模型 API', sub: 'Claude · GPT · Gemini · 兼容网关' },
+          { metric: '100%', label: '自托管零 SaaS', sub: '代码与密钥永不经第三方平台' },
+          { metric: 'A–D', label: '内置 PR 质量统计', sub: '复杂度、轮次与可解释评分' },
+        ],
         whyTitle: '为什么选择 LiteCR？',
         whySub:
           '对比闭源 SaaS 审查服务、一次性 GitHub Action 与单机工具，LiteCR 在零服务器成本、代码隐私与审查质量之间不做妥协。',
@@ -52,6 +58,12 @@ const copy = computed(() =>
           '设计灵感致敬 AgentConnect（跟进式审查闭环与 Check 体验）、PRLens（可视化 PR 架构图）及现代 AI 代码审查社区实践，并针对无状态跨 Provider、私有仓安全与零成本自托管重新架构。',
       }
     : {
+        highlights: [
+          { metric: '$0', label: 'Free-Tier Hosting', sub: 'CF Workers Free + Actions Warm Pool' },
+          { metric: 'BYOA', label: 'Bring Your Own AI', sub: 'Claude · GPT · Gemini · Any Gateway' },
+          { metric: '100%', label: 'Zero-SaaS Self-Hosted', sub: 'Code & keys never touch 3rd-party SaaS' },
+          { metric: 'A–D', label: 'Built-In PR Analytics', sub: 'Complexity, rounds & explainable grades' },
+        ],
         whyTitle: 'Why LiteCR?',
         whySub:
           'Compared to closed SaaS reviewers, one-shot GitHub Actions, and single-machine bots, LiteCR combines zero-cost hosting, strict code privacy, and high-signal multi-round review.',
@@ -98,8 +110,18 @@ const copy = computed(() =>
 
 <template>
   <div class="litecr-home-sections">
+    <!-- CodeRabbit-inspired 1px Bento Proof Strip -->
+    <section class="lcr-proof-strip" aria-label="Highlights">
+      <div v-for="item in copy.highlights" :key="item.label" class="lcr-proof-cell">
+        <div class="lcr-proof-metric">{{ item.metric }}</div>
+        <div class="lcr-proof-label">{{ item.label }}</div>
+        <div class="lcr-proof-sub">{{ item.sub }}</div>
+      </div>
+    </section>
+
     <!-- Quick Deploy: Deploy to Cloudflare + Create GitHub App right on homepage -->
     <section id="deploy" class="lcr-section lcr-deploy-section">
+      <div class="lcr-section-eyebrow">01 · QUICK DEPLOY</div>
       <h2>{{ copy.deployTitle }}</h2>
       <p class="lcr-lead">{{ copy.deploySub }}</p>
 
@@ -156,6 +178,7 @@ const copy = computed(() =>
 
     <!-- Why LiteCR comparison -->
     <section class="lcr-section">
+      <div class="lcr-section-eyebrow">02 · COMPARISON</div>
       <h2>{{ copy.whyTitle }}</h2>
       <p class="lcr-lead">{{ copy.whySub }}</p>
       <div class="lcr-table-wrap">
@@ -182,6 +205,7 @@ const copy = computed(() =>
 
     <!-- Architecture overview -->
     <section class="lcr-section">
+      <div class="lcr-section-eyebrow">03 · ARCHITECTURE</div>
       <h2>{{ copy.archTitle }}</h2>
       <p class="lcr-lead">{{ copy.archSub }}</p>
 
@@ -248,16 +272,68 @@ const copy = computed(() =>
 
 <style scoped>
 .litecr-home-sections {
-  margin-top: 0;
+  margin-top: 0.4rem;
+}
+
+.lcr-proof-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--litecr-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--litecr-surface);
+  margin-bottom: 2.6rem;
+}
+
+.lcr-proof-cell {
+  padding: 1.15rem 1.3rem;
+  border-right: 1px solid var(--litecr-border);
+}
+
+.lcr-proof-cell:last-child {
+  border-right: none;
+}
+
+.lcr-proof-metric {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--litecr-ink);
+  line-height: 1.2;
+}
+
+.lcr-proof-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--litecr-ink);
+  margin-top: 0.28rem;
+}
+
+.lcr-proof-sub {
+  font-size: 0.78rem;
+  color: var(--litecr-muted);
+  margin-top: 0.2rem;
+  line-height: 1.45;
+}
+
+.lcr-section-eyebrow {
+  font-family: var(--font-family-code, ui-monospace, monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--litecr-good);
+  margin-bottom: 0.5rem;
 }
 
 .lcr-section {
   border-top: 1px solid var(--litecr-border);
-  padding: 2.2rem 0 1.6rem;
+  padding: 2.4rem 0 1.8rem;
 }
 
 .lcr-section h2 {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   border-top: none;
   border-bottom: none;
   padding-top: 0;
@@ -546,6 +622,18 @@ const copy = computed(() =>
 }
 
 @media (max-width: 780px) {
+  .lcr-proof-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lcr-proof-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .lcr-proof-cell:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--litecr-border);
+  }
+
   .lcr-deploy-card {
     padding: 1.05rem 1.1rem;
   }
