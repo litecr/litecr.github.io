@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 
 const props = defineProps<{
   lang?: 'en' | 'zh';
+  embedded?: boolean;
 }>();
 
 const isZh = computed(() => props.lang === 'zh');
@@ -171,9 +172,14 @@ const rows = computed(() =>
 </script>
 
 <template>
-  <div class="hap-shell" role="region" :aria-label="isZh ? 'LiteCR PR 统计分析预览' : 'LiteCR PR Analytics Preview'">
-    <!-- Window chrome -->
-    <div class="hap-bar">
+  <div
+    class="hap-shell"
+    :class="{ 'is-embedded': props.embedded }"
+    role="region"
+    :aria-label="isZh ? 'LiteCR PR 统计分析预览' : 'LiteCR PR Analytics Preview'"
+  >
+    <!-- Window chrome (standalone) / compact filter bar (embedded) -->
+    <div v-if="!props.embedded" class="hap-bar">
       <div class="hap-dots" aria-hidden="true">
         <span class="hap-dot d-r" />
         <span class="hap-dot d-y" />
@@ -199,6 +205,25 @@ const rows = computed(() =>
     </div>
 
     <div class="hap-body">
+      <div v-if="props.embedded" class="hap-embed-toolbar">
+        <span class="hap-embed-meta">
+          <strong>{{ isZh ? '全部仓库' : 'All repositories' }}</strong>
+          <span>·</span>
+          <span>{{ isZh ? '可解释 PR 质量评级' : 'Explainable PR quality grades' }}</span>
+        </span>
+        <div class="hap-ranges" role="tablist">
+          <button
+            v-for="r in (['7d', '30d', '90d'] as const)"
+            :key="r"
+            type="button"
+            class="hap-range"
+            :class="{ active: range === r }"
+            @click="range = r"
+          >
+            {{ r }}
+          </button>
+        </div>
+      </div>
       <!-- KPI strip -->
       <div class="hap-kpis">
         <div class="hap-kpi">
@@ -308,6 +333,38 @@ const rows = computed(() =>
   text-align: left;
   color: var(--litecr-ink);
   font-family: var(--vp-font-family-base, system-ui, -apple-system, sans-serif);
+}
+
+.hap-shell.is-embedded {
+  max-width: none;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.hap-shell.is-embedded .hap-body {
+  padding: 0;
+  gap: 0.62rem;
+}
+
+.hap-embed-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hap-embed-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--litecr-muted);
+}
+
+.hap-embed-meta strong {
+  color: var(--litecr-ink);
 }
 
 .hap-bar {

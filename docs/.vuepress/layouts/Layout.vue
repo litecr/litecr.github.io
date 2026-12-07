@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { useRoute } from 'vuepress/client';
 import DefaultTheme from '@vuepress/theme-default/client';
-import HeroAnalyticsPreview from '../components/HeroAnalyticsPreview.vue';
+import PRShowcase from '../components/PRShowcase.vue';
 import LangSwitch from '../components/LangSwitch.vue';
 
 const { Layout } = DefaultTheme;
@@ -18,7 +18,7 @@ const isZh = computed(
       <LangSwitch />
     </template>
     <template #home-hero-image>
-      <HeroAnalyticsPreview :lang="isZh ? 'zh' : 'en'" />
+      <PRShowcase :lang="isZh ? 'zh' : 'en'" hero />
     </template>
   </Layout>
 </template>

@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import HeroAnalyticsPreview from './HeroAnalyticsPreview.vue';
 
 const props = defineProps<{
   lang?: 'en' | 'zh';
+  hero?: boolean;
 }>();
 
 const isZh = computed(() => props.lang === 'zh');
-const activeTab = ref<'comments' | 'approved' | 'diagram' | 'flow'>('comments');
+const activeTab = ref<'comments' | 'approved' | 'diagram' | 'flow' | 'analytics'>('comments');
 const promptOpen = ref(false);
 const copiedPrompt = ref(false);
 
@@ -47,11 +49,14 @@ const copy = computed(() =>
   isZh.value
     ? {
         tabs: [
-          { id: 'comments' as const, label: '行内评论', badge: 'P1 · P2 · P3', badgeClass: 'b-p1' },
-          { id: 'approved' as const, label: '跟进闭环', badge: 'APPROVED', badgeClass: 'b-ok' },
-          { id: 'diagram' as const, label: 'PR 架构图', badge: 'SVG', badgeClass: 'b-svg' },
-          { id: 'flow' as const, label: 'PR 流程图', badge: 'FLOW', badgeClass: 'b-flow' },
+          { id: 'comments' as const, label: '行内评论', badge: 'P1–P3', badgeClass: 'b-p1' },
+          { id: 'approved' as const, label: '跟进闭环', badge: 'OK', badgeClass: 'b-ok' },
+          { id: 'diagram' as const, label: '架构图', badge: 'SVG', badgeClass: 'b-svg' },
+          { id: 'flow' as const, label: '流程图', badge: 'FLOW', badgeClass: 'b-flow' },
+          { id: 'analytics' as const, label: 'PR 统计', badge: 'A–D', badgeClass: 'b-metrics' },
         ],
+        analyticsMeta: 'LiteCR / admin · Analytics 看板',
+        analyticsState: '实时指标',
         prMeta: 'litecr/litecr #24 · feat: actions warm pool & visibility routing',
         p1Title: '未知仓库可见性不应命中 public 执行器（fail-open 风险）',
         p1Body:
@@ -94,11 +99,14 @@ const copy = computed(() =>
       }
     : {
         tabs: [
-          { id: 'comments' as const, label: 'Inline Comments', badge: 'P1 · P2 · P3', badgeClass: 'b-p1' },
-          { id: 'approved' as const, label: 'Follow-Up Loop', badge: 'APPROVED', badgeClass: 'b-ok' },
-          { id: 'diagram' as const, label: 'PR Diagram', badge: 'SVG', badgeClass: 'b-svg' },
-          { id: 'flow' as const, label: 'PR Flow', badge: 'FLOW', badgeClass: 'b-flow' },
+          { id: 'comments' as const, label: 'Inline', badge: 'P1–P3', badgeClass: 'b-p1' },
+          { id: 'approved' as const, label: 'Follow-Up', badge: 'OK', badgeClass: 'b-ok' },
+          { id: 'diagram' as const, label: 'Diagram', badge: 'SVG', badgeClass: 'b-svg' },
+          { id: 'flow' as const, label: 'Flow', badge: 'SEQ', badgeClass: 'b-flow' },
+          { id: 'analytics' as const, label: 'Analytics', badge: 'A–D', badgeClass: 'b-metrics' },
         ],
+        analyticsMeta: 'LiteCR / admin · Analytics',
+        analyticsState: 'Live Metrics',
         prMeta: 'litecr/litecr #24 · feat: actions warm pool & visibility routing',
         p1Title: 'Unknown repo visibility falls through to public runners (fail-open)',
         p1Body:
@@ -143,7 +151,7 @@ const copy = computed(() =>
 </script>
 
 <template>
-  <section class="lcr-showcase-section">
+  <section class="lcr-showcase-section" :class="{ 'is-hero': props.hero }">
     <div class="lcr-showcase-tabs">
       <div class="lcr-tab-bar" role="tablist">
         <button
@@ -165,12 +173,13 @@ const copy = computed(() =>
     <!-- GitHub-styled frame -->
     <div class="gh-frame">
       <div class="gh-topbar">
-        <span class="gh-dots" aria-hidden="true"><i /><i /><i /></span>
-        <span class="gh-pr-title">{{ copy.prMeta }}</span>
+        <span class="gh-dots" aria-hidden="true"><i class="d-r" /><i class="d-y" /><i class="d-g" /></span>
+        <span class="gh-pr-title">{{ activeTab === 'analytics' ? copy.analyticsMeta : copy.prMeta }}</span>
         <span v-if="activeTab === 'comments'" class="gh-state gh-state-changes">Changes requested</span>
         <span v-else-if="activeTab === 'approved'" class="gh-state gh-state-approved">Approved</span>
         <span v-else-if="activeTab === 'diagram'" class="gh-state gh-state-diagram">Sticky Diagram</span>
-        <span v-else class="gh-state gh-state-flow">Sequence Flow</span>
+        <span v-else-if="activeTab === 'flow'" class="gh-state gh-state-flow">Sequence Flow</span>
+        <span v-else class="gh-state gh-state-metrics">{{ copy.analyticsState }}</span>
       </div>
 
       <!-- TAB 1: Inline Comments (P1 / P2 / P3) -->
@@ -380,7 +389,7 @@ const copy = computed(() =>
       </div>
 
       <!-- TAB 4: Real Archify PR Sequence Flow Diagram (Light + Dark SVG) -->
-      <div v-else class="gh-body">
+      <div v-else-if="activeTab === 'flow'" class="gh-body">
         <div class="gh-diagram-card">
           <div class="gh-comment-head">
             <span class="gh-avatar">L</span>
@@ -415,6 +424,11 @@ const copy = computed(() =>
             </template>
           </div>
         </div>
+      </div>
+
+      <!-- TAB 5: PR Review Analytics Dashboard -->
+      <div v-else class="gh-body gh-body-analytics">
+        <HeroAnalyticsPreview :lang="props.lang" embedded />
       </div>
     </div>
   </section>
@@ -507,6 +521,14 @@ const copy = computed(() =>
   color: #a78bfa;
 }
 
+.b-metrics {
+  background: rgba(16, 185, 129, 0.15);
+  color: #047857;
+}
+[data-theme='dark'] .b-metrics {
+  color: #34d399;
+}
+
 /* GitHub-like preview frame */
 .gh-frame {
   border: 1px solid var(--litecr-border);
@@ -537,6 +559,10 @@ const copy = computed(() =>
   background: var(--litecr-border);
   display: block;
 }
+
+.gh-dots i.d-r { background: #f87171; }
+.gh-dots i.d-y { background: #fbbf24; }
+.gh-dots i.d-g { background: #34d399; }
 
 .gh-pr-title {
   font-family: var(--font-family-code, ui-monospace, monospace);
@@ -586,6 +612,14 @@ const copy = computed(() =>
 }
 [data-theme='dark'] .gh-state-flow {
   color: #a78bfa;
+}
+
+.gh-state-metrics {
+  background: rgba(8, 145, 178, 0.15);
+  color: #0891b2;
+}
+[data-theme='dark'] .gh-state-metrics {
+  color: #22d3ee;
 }
 
 .gh-body {
@@ -1002,9 +1036,220 @@ const copy = computed(() =>
   line-height: 1.5;
 }
 
+/* Compact Hero placement (replaces hero image on right side of first screen) */
+.lcr-showcase-section.is-hero {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  color: var(--litecr-ink);
+  font-family: var(--vp-font-family-base, system-ui, -apple-system, sans-serif);
+}
+
+.is-hero .lcr-showcase-tabs {
+  margin-bottom: 0.6rem;
+}
+
+.is-hero .lcr-tab-bar {
+  width: 100%;
+  justify-content: space-between;
+  gap: 0.2rem;
+  padding: 0.24rem;
+  border-radius: 11px;
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.08);
+}
+
+.is-hero .lcr-tab {
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 0.32rem;
+  font-size: 0.76rem;
+  padding: 0.34rem 0.45rem;
+  white-space: nowrap;
+}
+
+.is-hero .lcr-tab-badge {
+  font-size: 0.63rem;
+  padding: 0.06rem 0.32rem;
+}
+
+.is-hero .gh-frame {
+  border-radius: 15px;
+  box-shadow:
+    0 22px 54px -20px rgba(8, 145, 178, 0.22),
+    0 4px 16px -4px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  height: 516px;
+}
+
+.is-hero .gh-topbar {
+  padding: 0.52rem 0.85rem;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.is-hero .gh-pr-title {
+  font-size: 0.74rem;
+}
+
+.is-hero .gh-state {
+  font-size: 0.67rem;
+  padding: 0.12rem 0.48rem;
+}
+
+.is-hero .gh-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.72rem 0.8rem 0.82rem;
+  gap: 0.62rem;
+  scrollbar-width: thin;
+}
+
+.is-hero .gh-body > * {
+  flex-shrink: 0;
+}
+
+.is-hero .gh-body-analytics {
+  padding: 0.7rem 0.78rem;
+}
+
+.is-hero .gh-file-header {
+  padding: 0.36rem 0.7rem;
+  font-size: 0.73rem;
+}
+
+.is-hero .gh-diff {
+  font-size: 0.71rem;
+  line-height: 1.45;
+}
+
+.is-hero .gh-diff-line {
+  padding: 0.06rem 0.6rem;
+}
+
+.is-hero .gh-comment-head,
+.is-hero .gh-approved-head {
+  padding: 0.42rem 0.7rem;
+  font-size: 0.75rem;
+  gap: 0.35rem;
+}
+
+.is-hero .gh-avatar {
+  width: 19px;
+  height: 19px;
+  font-size: 0.66rem;
+}
+
+.is-hero .gh-comment-content {
+  padding: 0.56rem 0.72rem 0.64rem;
+  font-size: 0.78rem;
+}
+
+.is-hero .gh-finding-title {
+  margin-bottom: 0.22rem;
+  font-size: 0.79rem;
+}
+
+.is-hero .gh-finding-text {
+  font-size: 0.75rem;
+  line-height: 1.48;
+}
+
+.is-hero .gh-suggestion {
+  margin-top: 0.5rem;
+}
+
+.is-hero .gh-suggestion-bar {
+  padding: 0.26rem 0.6rem;
+  font-size: 0.7rem;
+}
+
+.is-hero .gh-apply-pill {
+  font-size: 0.66rem;
+  padding: 0.1rem 0.42rem;
+}
+
+.is-hero .gh-secondary-grid {
+  gap: 0.6rem;
+}
+
+.is-hero .gh-mini-path {
+  margin-bottom: 0.22rem;
+  font-size: 0.7rem;
+}
+
+.is-hero .gh-agent-details {
+  margin-top: 0.48rem;
+}
+
+.is-hero .gh-agent-toggle {
+  padding: 0.32rem 0.55rem;
+  font-size: 0.72rem;
+}
+
+.is-hero .gh-thread-row {
+  padding: 0.52rem 0.72rem;
+  font-size: 0.76rem;
+}
+
+.is-hero .gh-resolved-bar {
+  padding: 0.36rem 0.72rem;
+  font-size: 0.73rem;
+}
+
+.is-hero .gh-prev-block {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.65rem;
+}
+
+.is-hero .gh-prev-block ul {
+  font-size: 0.74rem;
+  gap: 0.24rem;
+}
+
+.is-hero .gh-check-box {
+  padding: 0.5rem 0.72rem;
+  font-size: 0.77rem;
+}
+
+.is-hero .gh-diagram-canvas {
+  padding: 0.5rem;
+}
+
+.is-hero .gh-diagram-img {
+  max-height: 335px;
+}
+
+.is-hero .gh-diagram-foot {
+  padding: 0.48rem 0.72rem;
+  font-size: 0.73rem;
+}
+
 @media (max-width: 780px) {
   .gh-secondary-grid {
     grid-template-columns: 1fr;
+  }
+
+  .is-hero .gh-frame {
+    height: auto;
+    max-height: none;
+  }
+
+  .is-hero .gh-body {
+    overflow-y: visible;
+  }
+
+  .is-hero .lcr-tab-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  .is-hero .lcr-tab {
+    flex: 0 0 auto;
   }
 }
 </style>

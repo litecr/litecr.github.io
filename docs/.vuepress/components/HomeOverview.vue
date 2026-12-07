@@ -98,8 +98,6 @@ const copy = computed(() =>
 
 <template>
   <div class="litecr-home-sections">
-    <PRShowcase :lang="props.lang" />
-
     <!-- Quick Deploy: Deploy to Cloudflare + Create GitHub App right on homepage -->
     <section id="deploy" class="lcr-section lcr-deploy-section">
       <h2>{{ copy.deployTitle }}</h2>
