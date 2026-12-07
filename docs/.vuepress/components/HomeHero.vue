@@ -20,6 +20,7 @@ const copiedPrompt = ref(false);
 
 let panelTimer: ReturnType<typeof setInterval> | null = null;
 let wordTimer: ReturnType<typeof setInterval> | null = null;
+let hoverTimer: ReturnType<typeof setTimeout> | null = null;
 
 const sampleAgentPrompt = `Fix the warm-pool idle cap in runner/pool.ts (line 89):
 - Compute effective maxRuntimeSec using Math.max(0, jobLimitSec - reviewTimeoutSec) so late-claimed reviews are never killed mid-run.
@@ -44,9 +45,32 @@ function splitCode(text: string): Array<{ code: boolean; text: string }> {
   return parts;
 }
 
+function clearHoverTimer() {
+  if (hoverTimer) {
+    clearTimeout(hoverTimer);
+    hoverTimer = null;
+  }
+}
+
 function selectPanel(id: PanelId, pauseAuto = true) {
+  clearHoverTimer();
   activePanel.value = id;
   if (pauseAuto) isPlaying.value = false;
+}
+
+function onPanelPointerEnter(id: PanelId, event: PointerEvent) {
+  if (event.pointerType === 'touch') return;
+  clearHoverTimer();
+  if (activePanel.value === id) return;
+  hoverTimer = setTimeout(() => {
+    activePanel.value = id;
+    hoverTimer = null;
+  }, 60);
+}
+
+function onAccordionLeave() {
+  isHovering.value = false;
+  clearHoverTimer();
 }
 
 function togglePlay() {
@@ -85,6 +109,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   if (panelTimer) clearInterval(panelTimer);
   if (wordTimer) clearInterval(wordTimer);
+  clearHoverTimer();
 });
 
 const copy = computed(() =>
@@ -272,18 +297,20 @@ const currentWord = computed(() => copy.value.words[wordIndex.value]);
     <div
       class="lcr-acc"
       @mouseenter="isHovering = true"
-      @mouseleave="isHovering = false"
+      @mouseleave="onAccordionLeave"
     >
       <!-- PANEL 01: Review -->
       <div
         class="lcr-acc-panel"
         :class="{ 'is-active': activePanel === 'review' }"
+        @pointerenter="onPanelPointerEnter('review', $event)"
         @click="activePanel !== 'review' && selectPanel('review', true)"
       >
         <button
           type="button"
           class="lcr-acc-head"
           :aria-expanded="activePanel === 'review'"
+          @focus="selectPanel('review', false)"
           @click.stop="selectPanel('review', true)"
         >
           <span class="lcr-acc-num">{{ copy.panels[0].num }}</span>
@@ -366,12 +393,14 @@ const currentWord = computed(() => copy.value.words[wordIndex.value]);
       <div
         class="lcr-acc-panel"
         :class="{ 'is-active': activePanel === 'followup' }"
+        @pointerenter="onPanelPointerEnter('followup', $event)"
         @click="activePanel !== 'followup' && selectPanel('followup', true)"
       >
         <button
           type="button"
           class="lcr-acc-head"
           :aria-expanded="activePanel === 'followup'"
+          @focus="selectPanel('followup', false)"
           @click.stop="selectPanel('followup', true)"
         >
           <span class="lcr-acc-num">{{ copy.panels[1].num }}</span>
@@ -447,12 +476,14 @@ const currentWord = computed(() => copy.value.words[wordIndex.value]);
       <div
         class="lcr-acc-panel"
         :class="{ 'is-active': activePanel === 'diagram' }"
+        @pointerenter="onPanelPointerEnter('diagram', $event)"
         @click="activePanel !== 'diagram' && selectPanel('diagram', true)"
       >
         <button
           type="button"
           class="lcr-acc-head"
           :aria-expanded="activePanel === 'diagram'"
+          @focus="selectPanel('diagram', false)"
           @click.stop="selectPanel('diagram', true)"
         >
           <span class="lcr-acc-num">{{ copy.panels[2].num }}</span>
@@ -510,12 +541,14 @@ const currentWord = computed(() => copy.value.words[wordIndex.value]);
       <div
         class="lcr-acc-panel"
         :class="{ 'is-active': activePanel === 'flow' }"
+        @pointerenter="onPanelPointerEnter('flow', $event)"
         @click="activePanel !== 'flow' && selectPanel('flow', true)"
       >
         <button
           type="button"
           class="lcr-acc-head"
           :aria-expanded="activePanel === 'flow'"
+          @focus="selectPanel('flow', false)"
           @click.stop="selectPanel('flow', true)"
         >
           <span class="lcr-acc-num">{{ copy.panels[3].num }}</span>
@@ -573,12 +606,14 @@ const currentWord = computed(() => copy.value.words[wordIndex.value]);
       <div
         class="lcr-acc-panel"
         :class="{ 'is-active': activePanel === 'analytics' }"
+        @pointerenter="onPanelPointerEnter('analytics', $event)"
         @click="activePanel !== 'analytics' && selectPanel('analytics', true)"
       >
         <button
           type="button"
           class="lcr-acc-head"
           :aria-expanded="activePanel === 'analytics'"
+          @focus="selectPanel('analytics', false)"
           @click.stop="selectPanel('analytics', true)"
         >
           <span class="lcr-acc-num">{{ copy.panels[4].num }}</span>
